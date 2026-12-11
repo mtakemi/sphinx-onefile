@@ -1,0 +1,9 @@
+[theme]
+inherit = "basic"
+stylesheets = ["onefile.css"]
+sidebars = []
+pygments_style = { default = "friendly", dark = "github-dark" }
+
+[options]
+# Depth of the sidebar TOC
+toc_maxdepth = "3"

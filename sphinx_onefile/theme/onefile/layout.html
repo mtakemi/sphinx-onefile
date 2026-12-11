@@ -1,0 +1,39 @@
+{#- sphinx-onefile theme: single-page layout that shows "fixed sidebar TOC + body" without JS -#}
+<!DOCTYPE html>
+<html lang="{{ language or 'en' }}">
+<head>
+  <meta charset="{{ encoding }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="Sphinx {{ sphinx_version }} / sphinx-onefile">
+  <title>{{ (docstitle or project)|striptags|e }}</title>
+  {%- for css in css_files %}
+  {{ css_tag(css) }}
+  {%- endfor %}
+</head>
+<body>
+<a class="of-skip" href="#of-main">{{ _('Skip to content') }}</a>
+<div class="of-layout">
+  <nav class="of-sidebar" aria-label="{{ _('Table of Contents') }}">
+    <a class="of-brand" href="#">{{ (docstitle or project)|striptags|e }}</a>
+    {%- if last_updated %}
+    <div class="of-meta">{{ _('Last updated on %(last_updated)s.') % {'last_updated': last_updated|e} }}</div>
+    {%- endif %}
+    <details class="of-toc" open>
+      <summary>{{ _('Table of Contents') }}</summary>
+      <input class="of-filter" type="search" placeholder="{{ _('Search') }}…" aria-label="{{ _('Search') }}" hidden>
+      {{ toctree(maxdepth=theme_toc_maxdepth|toint, collapse=False, includehidden=True, titles_only=False) }}
+    </details>
+  </nav>
+  <main id="of-main" class="of-main">
+    <div class="body" role="main">
+      {% block body %}{% endblock %}
+    </div>
+    <footer class="of-footer">
+      {%- if show_copyright and copyright %}&copy; {{ copyright }}{% endif %}
+      {%- if last_updated %} · {{ _('Last updated on %(last_updated)s.') % {'last_updated': last_updated|e} }}{% endif %}
+    </footer>
+  </main>
+</div>
+<a class="of-top" href="#" aria-label="Top">&#8593;</a>
+</body>
+</html>

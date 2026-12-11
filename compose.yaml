@@ -1,0 +1,37 @@
+# examples/ のサンプル・docs/ のドキュメントのビルドと、自動テストのための設定。使い方は docs/development.md を参照。
+services:
+  # myst-parser だけの軽量版（examples/basic をビルド）
+  basic:
+    build:
+      context: .
+      target: base
+    image: sphinx-onefile
+    volumes:
+      - ./examples/basic:/docs
+
+  # rtd_theme / fontawesome / plantuml / autosectionlabel 入り（examples/full をビルド）
+  full:
+    build:
+      context: .
+      target: full
+    image: sphinx-onefile:full
+    volumes:
+      - ./examples/full:/docs
+
+  # このツール自身のドキュメント (docs/)。docker compose run --rm docs
+  docs:
+    build:
+      context: .
+      target: full
+    image: sphinx-onefile:full
+    volumes:
+      - ./docs:/docs
+
+  # 自動テスト (tests/)。docker compose run --rm test
+  test:
+    build:
+      context: .
+      target: test
+    image: sphinx-onefile:test
+    volumes:
+      - .:/src:ro

@@ -1,0 +1,61 @@
+# 開発
+
+## Docker の構成
+
+付属の `Dockerfile` と `compose.yaml` は、サンプルとこのドキュメントのビルド、自動テストのためのものです。
+自分のプロジェクトで使うときは、[pip でインストール](install.md)してください。
+
+| compose のサービス | イメージ | 用途 |
+| --- | --- | --- |
+| `basic` | `sphinx-onefile` | `examples/basic/` のビルド。Sphinx、myst-parser、sphinx-onefile |
+| `full` | `sphinx-onefile:full` | `examples/full/` のビルド。上に加えて sphinx-rtd-theme、sphinx-fontawesome、sphinxcontrib-plantuml、Pillow、PlantUML、Java |
+| `docs` | `sphinx-onefile:full` | このドキュメント（`docs/`）のビルド |
+| `test` | `sphinx-onefile:test` | 自動テスト |
+
+`full` イメージの PlantUML について:
+
+- Maven Central の公式 jar を、SHA-256 で検証してから使います。更新するときは `Dockerfile` の `PLANTUML_VERSION` と `PLANTUML_SHA256` を書き換えます
+- Java は、jlink で必要なモジュールだけにした最小のランタイムです
+- Graphviz は既定では入れず、PlantUML 内蔵の Smetana レイアウトを使います（`plantuml` コマンドのラッパーが自動で切り替えます）。Graphviz が必要な場合は次のようにビルドします（約 80 MB 増えます）
+
+```powershell
+docker compose build --build-arg WITH_GRAPHVIZ=true full
+```
+
+## 自動テスト
+
+`tests/` に pytest のテストがあります。Sphinx 公式のテスト用の仕組み（`sphinx.testing`）を使い、`tests/roots/test-basic/` を `onefile` ビルダーでビルドして出力を確かめます。
+
+| テスト | 確かめること |
+| --- | --- |
+| `test_build.py` | 外部ファイルを参照しない 1 ファイルになる / ID が重複せず、ページ内リンクの飛び先がすべてある / 見出し番号・図番号 / 図のクリック拡大 / JS なしの出力 / 設定値の警告と `suppress_warnings` / 画面の文字の翻訳 |
+| `test_bundle.py` | 埋め込み処理で属性値をエスケープする |
+
+Docker で実行します（ソースをマウントするので、コードを変えてもイメージの作り直しは不要です）。
+
+```powershell
+docker compose run --rm test
+```
+
+Docker を使わない場合は、`pip install -e ".[test]"` のあとで `pytest` を実行します。
+
+## このドキュメントのビルドと公開
+
+このドキュメントは `docs/` に MyST（Markdown）で書き、sphinx-onefile 自身で 1 ファイルに出力しています。
+
+```powershell
+docker compose run --rm docs
+```
+
+`docs/_build/onefile/sphinx-onefile.html` に出力します。
+
+`main` ブランチに push すると、GitHub Actions（`.github/workflows/pages.yml`）が次の順に実行し、GitHub Pages に公開します。
+
+1. 自動テストを実行する（失敗したら公開しない）
+2. このドキュメントとサンプル 2 つをビルドする
+3. このドキュメントを `index.html`、サンプルを `examples/` に置いて公開する
+
+## 版を上げる
+
+版番号は `sphinx_onefile/__init__.py` の `__version__` だけで管理しています（`pyproject.toml` はここを読みます）。
+版を上げるときは `__version__` を書き換えて、同じ番号の git タグ（`v0.2.0` など）を付けます。

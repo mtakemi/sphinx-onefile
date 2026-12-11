@@ -1,0 +1,36 @@
+"""bundle_html の単体テスト (属性値のエスケープ)。"""
+
+import sys
+
+import pytest
+
+from sphinx_onefile.bundle import bundle_html
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason='Windows ではファイル名に " を使えない')
+def test_download_name_is_escaped(tmp_path):
+    name = 'a" onmouseover="alert(1)<b>.txt'
+    (tmp_path / "_downloads").mkdir()
+    (tmp_path / "_downloads" / name).write_text("x")
+    src = '<a href="_downloads/a%22%20onmouseover=%22alert(1)%3Cb%3E.txt">dl</a>'
+
+    html, report = bundle_html(src, outdir=tmp_path)
+
+    assert report.downloads == 1
+    assert 'download="a&quot; onmouseover=&quot;alert(1)&lt;b&gt;.txt"' in html
+    assert 'onmouseover="alert' not in html
+
+
+def test_media_attribute_is_escaped(tmp_path):
+    (tmp_path / "_static").mkdir()
+    (tmp_path / "_static" / "x.css").write_text("p{color:red}")
+    src = (
+        "<link rel=\"stylesheet\" href=\"_static/x.css\" media='print\" onload=\"alert(1)'>"
+        '<link rel="stylesheet" href="_static/x.css" media="screen &amp; x">'
+    )
+
+    html, report = bundle_html(src, outdir=tmp_path)
+
+    assert report.css == 2
+    assert '<style media="print&quot; onload=&quot;alert(1)">' in html
+    assert '<style media="screen &amp; x">' in html  # 二重にエスケープしない

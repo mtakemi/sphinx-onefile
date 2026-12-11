@@ -1,0 +1,64 @@
+# main への push で、ドキュメント (docs/) とサンプル (examples/) を sphinx-onefile でビルドし、
+# GitHub Pages に公開する。
+#   https://mtakemi.github.io/sphinx-onefile/                    … docs/ (sphinx-onefile 自身のドキュメント)
+#   https://mtakemi.github.io/sphinx-onefile/examples/basic.html … examples/basic
+#   https://mtakemi.github.io/sphinx-onefile/examples/full.html  … examples/full
+# 事前に、リポジトリの Settings → Pages → Build and deployment の Source を「GitHub Actions」にしておく。
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 公開は 1 つずつ。実行中の公開は途中で止めない
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build images
+        run: docker compose build
+
+      - name: Test
+        run: docker compose run --rm test
+
+      - name: Build docs and examples
+        run: |
+          docker compose run --rm docs
+          docker compose run --rm basic
+          docker compose run --rm full
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site/examples
+          cp docs/_build/onefile/sphinx-onefile.html _site/index.html
+          cp examples/basic/_build/onefile/basic.html _site/examples/basic.html
+          cp examples/full/_build/onefile/full.html _site/examples/full.html
+          touch _site/.nojekyll
+          ls -la _site _site/examples
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

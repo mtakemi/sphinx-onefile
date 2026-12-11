@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sphinx-onefile"
+dynamic = ["version"]  # sphinx_onefile/__init__.py の __version__ から読む
+description = "Sphinx builder that emits one self-contained HTML file (CSS/images embedded, works without JS)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "sphinx>=7.3",
+]
+keywords = ["sphinx", "sphinx-extension", "singlehtml", "offline", "html"]
+classifiers = [
+    "Framework :: Sphinx",
+    "Framework :: Sphinx :: Extension",
+    "Topic :: Documentation :: Sphinx",
+    "Programming Language :: Python :: 3",
+]
+
+[project.optional-dependencies]
+# Markdown (MyST) で書く場合
+myst = ["myst-parser>=3"]
+# 自動テスト (tests/) 用
+test = ["pytest>=8", "defusedxml"]
+
+[tool.setuptools]
+packages = ["sphinx_onefile"]
+
+[tool.setuptools.dynamic]
+version = { attr = "sphinx_onefile.__version__" }
+
+[tool.setuptools.package-data]
+sphinx_onefile = ["theme/onefile/*", "theme/onefile/static/*", "overrides/*", "assets/*", "locale/*/LC_MESSAGES/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[project.urls]
+Homepage = "https://github.com/mtakemi/sphinx-onefile"
+Documentation = "https://mtakemi.github.io/sphinx-onefile/"
+Repository = "https://github.com/mtakemi/sphinx-onefile"
+Issues = "https://github.com/mtakemi/sphinx-onefile/issues"

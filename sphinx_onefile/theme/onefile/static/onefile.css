@@ -1,0 +1,326 @@
+/* sphinx-onefile theme
+ * Priorities: works without JS, and does not break when embedded in one file.
+ * No external fonts or images are referenced.
+ */
+@import url("basic.css");
+
+:root {
+  --of-sidebar-w: 18rem;
+  --of-content-w: 54rem;
+  --of-fg: #1f2328;
+  --of-muted: #59636e;
+  --of-bg: #ffffff;
+  --of-side-bg: #f6f8fa;
+  --of-border: #d1d9e0;
+  --of-accent: #0b62c4;
+  --of-accent-bg: #ddeeff;
+  --of-code-bg: #f6f8fa;
+  --of-note: #0b62c4;
+  --of-tip: #1a7f37;
+  --of-warn: #9a6700;
+  --of-danger: #cf222e;
+  --of-font: "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --of-mono: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, "BIZ UDGothic", monospace;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --of-fg: #e6edf3;
+    --of-muted: #9198a1;
+    --of-bg: #0d1117;
+    --of-side-bg: #151b23;
+    --of-border: #3d444d;
+    --of-accent: #4493f8;
+    --of-accent-bg: #1f2f47;
+    --of-code-bg: #161b22;
+    --of-note: #4493f8;
+    --of-tip: #3fb950;
+    --of-warn: #d29922;
+    --of-danger: #f85149;
+  }
+}
+
+/* ---- General ------------------------------------------------------------ */
+html { scroll-padding-top: 1rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--of-font);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--of-fg);
+  background: var(--of-bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--of-accent); }
+a:hover { text-decoration: underline; }
+
+.of-skip {
+  position: absolute; left: -999px; top: 0;
+  background: var(--of-accent); color: #fff; padding: .5rem 1rem; z-index: 10;
+}
+.of-skip:focus { left: 0; }
+
+/* ---- Layout: fixed sidebar with CSS Grid + sticky ----------------------- */
+.of-layout {
+  display: grid;
+  grid-template-columns: var(--of-sidebar-w) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.of-sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 1.25rem .75rem 2rem;
+  background: var(--of-side-bg);
+  border-right: 1px solid var(--of-border);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.of-brand {
+  display: block;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--of-fg);
+  text-decoration: none;
+  padding: 0 .5rem .25rem;
+}
+.of-meta { color: var(--of-muted); font-size: .8rem; padding: 0 .5rem .75rem; }
+
+.of-main { min-width: 0; padding: 2rem 3rem 4rem; }
+
+div.body {
+  max-width: var(--of-content-w);
+  min-width: 0;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.of-footer {
+  max-width: var(--of-content-w);
+  margin: 4rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--of-border);
+  color: var(--of-muted);
+  font-size: .85rem;
+}
+
+.of-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 2.5rem; height: 2.5rem;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--of-side-bg);
+  border: 1px solid var(--of-border);
+  color: var(--of-muted);
+  text-decoration: none;
+  box-shadow: 0 1px 4px rgba(0,0,0,.15);
+}
+.of-top:hover { color: var(--of-accent); text-decoration: none; }
+
+/* ---- Sidebar TOC -------------------------------------------------------- */
+.of-toc > summary { display: none; }       /* always open on wide screens */
+.of-toc ul { list-style: none; margin: 0; padding: 0; }
+.of-toc ul ul { margin-left: .75rem; padding-left: .5rem; border-left: 1px solid var(--of-border); }
+.of-toc li { margin: 0; }
+.of-toc a {
+  display: block;
+  padding: .2rem .5rem;
+  border-radius: 4px;
+  color: var(--of-fg);
+  text-decoration: none;
+}
+.of-toc li.toctree-l1 { margin-top: .35rem; }
+.of-toc li.toctree-l1 > a { font-weight: 600; }
+.of-toc a:hover { background: var(--of-accent-bg); text-decoration: none; }
+.of-toc a.of-active { background: var(--of-accent-bg); color: var(--of-accent); font-weight: 600; }
+
+.of-filter {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 .5rem;
+  padding: .35rem .6rem;
+  font: inherit;
+  color: inherit;
+  background: var(--of-bg);
+  border: 1px solid var(--of-border);
+  border-radius: 6px;
+}
+.of-filter[hidden] { display: none; }
+
+/* ---- Body --------------------------------------------------------------- */
+div.body h1, div.body h2, div.body h3, div.body h4, div.body h5, div.body h6 {
+  font-family: var(--of-font);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--of-fg);
+  background: none;
+  border: 0;
+  margin: 2.2em 0 .7em;
+  padding: 0;
+}
+div.body h1 { font-size: 2rem; margin-top: 1.5em; padding-bottom: .3em; border-bottom: 2px solid var(--of-border); }
+div.body h2 { font-size: 1.5rem; padding-bottom: .25em; border-bottom: 1px solid var(--of-border); }
+div.body h3 { font-size: 1.2rem; }
+div.body h4 { font-size: 1.05rem; }
+/* In singlehtml each document's h1 follows the previous one: add a separator between documents */
+div.body > span[id^="document-"] + section { margin-top: 4rem; }
+div.body > section:first-child > h1, div.body > span:first-child + section > h1 { margin-top: 0; }
+
+div.body p, div.body li { line-height: 1.75; }
+div.body li > p { margin: .25em 0; }
+
+a.headerlink { color: var(--of-muted); padding: 0 .3em; text-decoration: none; }
+a.headerlink:hover { color: var(--of-accent); }
+
+/* Briefly highlight the heading jumped to from the TOC, using :target (no JS needed) */
+section:target > :is(h1, h2, h3, h4) { color: var(--of-accent); }
+
+img { max-width: 100%; height: auto; }
+
+hr { border: 0; border-top: 1px solid var(--of-border); margin: 2rem 0; }
+
+blockquote {
+  margin: 1em 0; padding: .25em 1em;
+  color: var(--of-muted);
+  border-left: 4px solid var(--of-border);
+}
+
+/* ---- Code --------------------------------------------------------------- */
+code, pre, tt { font-family: var(--of-mono); }
+code.literal, code.docutils.literal {
+  font-size: .875em;
+  padding: .1em .35em;
+  background: var(--of-code-bg);
+  border: 1px solid var(--of-border);
+  border-radius: 4px;
+}
+div.highlight { background: var(--of-code-bg); border-radius: 6px; }
+div.highlight pre, pre {
+  margin: 0;
+  padding: .9rem 1rem;
+  overflow-x: auto;
+  font-size: .875rem;
+  line-height: 1.55;
+  background: var(--of-code-bg);
+  border: 1px solid var(--of-border);
+  border-radius: 6px;
+}
+div[class^="highlight-"] { margin: 1em 0; }
+div.code-block-caption {
+  font-size: .85rem; color: var(--of-muted); padding: .2rem 0;
+}
+@media (prefers-color-scheme: dark) {
+  /* Prefer the theme's code background over the one in pygments_dark.css */
+  div.highlight, div.highlight pre { background: var(--of-code-bg) !important; }
+}
+
+/* ---- Tables ------------------------------------------------------------- */
+table.docutils {
+  border-collapse: collapse;
+  border: 1px solid var(--of-border);
+  margin: 1em 0;
+  display: block;          /* wide tables scroll on their own */
+  overflow-x: auto;
+  max-width: 100%;
+  width: max-content;
+}
+table.docutils th, table.docutils td {
+  border: 1px solid var(--of-border);
+  padding: .4rem .75rem;
+  vertical-align: top;
+}
+table.docutils thead th { background: var(--of-side-bg); text-align: left; }
+table.docutils tbody tr:nth-child(even) { background: color-mix(in srgb, var(--of-side-bg) 60%, transparent); }
+table.docutils td p, table.docutils th p { margin: 0; }
+table caption { text-align: left; font-weight: 600; padding-bottom: .3rem; }
+
+/* ---- Admonition ---------------------------------------------------------- */
+div.admonition {
+  --of-adm: var(--of-note);
+  margin: 1.25em 0;
+  padding: .6rem 1rem .6rem 1rem;
+  background: color-mix(in srgb, var(--of-adm) 8%, var(--of-bg));
+  border: 1px solid color-mix(in srgb, var(--of-adm) 35%, var(--of-bg));
+  border-left: 4px solid var(--of-adm);
+  border-radius: 6px;
+}
+div.admonition p.admonition-title {
+  margin: 0 0 .3rem;
+  font-weight: 700;
+  color: var(--of-adm);
+}
+div.admonition p.admonition-title::after { content: none; }
+div.admonition > :last-child { margin-bottom: 0; }
+div.tip, div.hint { --of-adm: var(--of-tip); }
+div.warning, div.caution, div.attention, div.important { --of-adm: var(--of-warn); }
+div.danger, div.error { --of-adm: var(--of-danger); }
+
+/* ---- Other Sphinx elements ---------------------------------------------- */
+dl.field-list > dt { font-weight: 600; }
+.footnote, aside.footnote { font-size: .9em; }
+.sig { font-family: var(--of-mono); }
+dl.py > dt, dl.c > dt, dl.cpp > dt, dl.js > dt {
+  background: var(--of-side-bg);
+  border-left: 3px solid var(--of-accent);
+  padding: .3rem .6rem;
+}
+figure { margin: 1.5em 0; text-align: center; }
+figcaption { color: var(--of-muted); font-size: .9em; }
+div.topic, nav.contents { border: 1px solid var(--of-border); border-radius: 6px; padding: .5rem 1rem; }
+
+/* ---- Narrow screens: sidebar collapsed at the top ----------------------- */
+@media (max-width: 960px) {
+  .of-layout { display: block; }
+  .of-sidebar {
+    position: static;
+    height: auto;
+    max-height: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--of-border);
+    padding: .75rem;
+  }
+  .of-toc > summary {
+    display: list-item;
+    cursor: pointer;
+    font-weight: 600;
+    padding: .25rem .5rem;
+  }
+  .of-toc[open] > summary { margin-bottom: .5rem; }
+  .of-main { padding: 1.25rem 1rem 3rem; }
+}
+
+/* ---- Print: body only --------------------------------------------------- */
+@media print {
+  .of-sidebar, .of-top, .of-skip, a.headerlink { display: none !important; }
+  .of-layout { display: block; }
+  .of-main { padding: 0; }
+  div.body { max-width: none; }
+  div.highlight pre, pre { white-space: pre-wrap; overflow: visible; }
+  div.body h1, div.body h2 { break-after: avoid; }
+  div.body > span[id^="document-"] + section { break-before: page; margin-top: 0; }
+}
+
+/* toctree :caption: (section headings inside the sidebar) */
+.of-toc p.caption {
+  margin: .75rem .5rem .25rem;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  color: var(--of-muted);
+}
+.of-toc p.caption:first-of-type { margin-top: .25rem; }

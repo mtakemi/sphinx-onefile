@@ -1,0 +1,103 @@
+/* sphinx-onefile: click-to-zoom for figures
+ * Opened/closed with the :checked state of a checkbox + label (works without JS).
+ * "#anchor + :target" is not used because the OneDrive preview intercepts in-page link clicks.
+ */
+.of-zoom { display: inline-block; max-width: 100%; }
+/* Hide the checkbox visually, but not with display:none, so keyboard use (Tab -> Space) still works */
+.of-zoom-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+  opacity: 0;
+}
+.of-zoom-open { display: inline-block; max-width: 100%; cursor: zoom-in; }
+.of-zoom-open img { display: block; max-width: 100%; height: auto; }
+.of-zoom-toggle:focus-visible + .of-zoom-open { outline: 2px solid #4a90d9; outline-offset: 3px; }
+.of-zoom-close { display: none; }
+
+/* Open state: the label itself becomes a full-screen overlay (click the background to close) */
+.of-zoom-toggle:checked + .of-zoom-open {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: none;
+  margin: 0;
+  background: rgba(20, 22, 26, .88);
+  cursor: zoom-out;
+}
+.of-zoom-toggle:checked + .of-zoom-open img {
+  /* PNG etc.: shrink to fit the screen, capped at natural size (upscaling makes them blurry).
+     sphinxcontrib-plantuml puts :width: in an inline style, so override it with !important */
+  width: auto !important;
+  height: auto !important;
+  max-width: 94vw !important;
+  max-height: 90vh !important;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, .5);
+}
+/* SVG stays sharp when enlarged: fit it to the screen, keeping the aspect ratio */
+.of-zoom-toggle:checked + .of-zoom-open img[src^="data:image/svg"] {
+  width: 94vw !important;
+  height: 90vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+}
+/* The x button at the top right (above the zoomed figure, so it can always be clicked) */
+.of-zoom-toggle:checked ~ .of-zoom-close {
+  display: block;
+  position: fixed;
+  top: .5rem;
+  right: .8rem;
+  z-index: 10002;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .55);
+  cursor: pointer;
+}
+.of-zoom-toggle:checked ~ .of-zoom-close::after {
+  content: "×";
+  display: block;
+  color: #fff;
+  font: 400 2rem/2.5rem sans-serif;
+  text-align: center;
+}
+
+/* With JS: zoom and pan */
+.of-zoom-on .of-zoom-open img { transform-origin: 0 0; touch-action: none; cursor: default; }
+.of-zoom-on.of-zoom-scaled .of-zoom-open img { cursor: grab; }
+.of-zoom-on.of-zoom-dragging .of-zoom-open img { cursor: grabbing; }
+.of-zoom-hint {
+  position: fixed;
+  bottom: .6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10001;
+  padding: .2rem .7rem;
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, .55);
+  color: #eee;
+  font-size: .8rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+html.of-zoom-lock { overflow: hidden; }
+
+@media print {
+  .of-zoom-close, .of-zoom-hint { display: none !important; }
+  .of-zoom-toggle:checked + .of-zoom-open { position: static; background: none; display: inline-block; }
+  .of-zoom-toggle:checked + .of-zoom-open img {
+    width: auto !important; height: auto !important; max-width: 100% !important;
+    box-shadow: none; transform: none !important;
+  }
+}
