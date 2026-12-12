@@ -1,0 +1,5 @@
+# sdist に含める追加ファイル（パッケージ本体と README / LICENSE は自動で入る）
+include CHANGELOG.md
+graft tests
+global-exclude __pycache__ *.py[cod]
+prune tests/**/_build

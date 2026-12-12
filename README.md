@@ -20,21 +20,21 @@ Sphinx のドキュメントを、**CSS・画像・添付ファイルをすべ�
 
 | サンプル | 内容 |
 | --- | --- |
-| [basic.html](https://mtakemi.github.io/sphinx-onefile/examples/basic.html) | myst_parser だけの最小構成（[ソース](examples/basic/)） |
-| [full.html](https://mtakemi.github.io/sphinx-onefile/examples/full.html) | rtd_theme / fontawesome / plantuml / autosectionlabel を組み合わせた構成（[ソース](examples/full/)） |
+| [basic.html](https://mtakemi.github.io/sphinx-onefile/examples/basic.html) | myst_parser だけの最小構成（[ソース](https://github.com/mtakemi/sphinx-onefile/tree/main/examples/basic)） |
+| [full.html](https://mtakemi.github.io/sphinx-onefile/examples/full.html) | rtd_theme / fontawesome / plantuml / autosectionlabel を組み合わせた構成（[ソース](https://github.com/mtakemi/sphinx-onefile/tree/main/examples/full)） |
 
 ## インストール
 
-Python 3.10 以上、Sphinx 7.3 以上が必要です。GitHub から pip でインストールします。
+Python 3.10 以上、Sphinx 7.3 以上が必要です。PyPI から pip でインストールします。
 
 ```powershell
-pip install "git+https://github.com/mtakemi/sphinx-onefile.git"
+pip install sphinx-onefile
 ```
 
 Markdown（MyST）で書く場合は、`myst-parser` も一緒に入れます。
 
 ```powershell
-pip install "sphinx-onefile[myst] @ git+https://github.com/mtakemi/sphinx-onefile.git"
+pip install "sphinx-onefile[myst]"
 ```
 
 バージョンの固定方法などは、ドキュメントの「インストール」を見てください。
@@ -62,7 +62,7 @@ sphinx-build -b onefile docs docs/_build/onefile
 
 ## 開発
 
-ドキュメントのソースは [`docs/`](docs/)、サンプルは [`examples/`](examples/)、テストは [`tests/`](tests/) にあります。
+ドキュメントのソースは [`docs/`](https://github.com/mtakemi/sphinx-onefile/tree/main/docs)、サンプルは [`examples/`](https://github.com/mtakemi/sphinx-onefile/tree/main/examples)、テストは [`tests/`](https://github.com/mtakemi/sphinx-onefile/tree/main/tests) にあります。
 Docker で次のように実行できます（詳しくはドキュメントの「開発」）。
 
 ```powershell
@@ -76,4 +76,4 @@ docker compose run --rm docs
 
 ## ライセンス
 
-[MIT License](LICENSE)
+[MIT License](https://github.com/mtakemi/sphinx-onefile/blob/main/LICENSE)
