@@ -81,7 +81,12 @@ def test_no_js(app):
     assert 'class="of-zoom"' in html  # 拡大は CSS だけで動く
 
 
-@pytest.mark.sphinx("onefile", testroot="basic", confoverrides={"onefile_zoom_images": "bad"})
+@pytest.mark.sphinx(
+    "onefile",
+    testroot="basic",
+    # Sphinx 7 は既定で警告に [type.subtype] を付けない (8 から既定で付く)
+    confoverrides={"onefile_zoom_images": "bad", "show_warning_types": True},
+)
 def test_invalid_config_warns(app, warning):
     html = _build(app)
 

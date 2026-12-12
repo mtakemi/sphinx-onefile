@@ -42,6 +42,18 @@ docker compose run --rm test
 
 Docker を使わない場合は、`pip install -e ".[test,myst]"` のあとで `pytest` を実行します（myst-parser がないと MyST のテストはスキップされます）。
 
+### 複数の Sphinx での自動テスト
+
+`main` への push と pull request のたびに、GitHub Actions（`.github/workflows/tests.yml`）が次の組み合わせでテストします。
+
+| Sphinx | Python | 理由 |
+| --- | --- | --- |
+| 7.4 | 3.10 | 7 系の最終版。対応する Python の下限 |
+| 8.1 | 3.12 | singlehtml がリンクを書き換える処理（`fix_refuris`）を呼ぶ最後の版 |
+| 最新 | 最新 | pip が入れる最新版 |
+
+Sphinx 8.1 までは、singlehtml が文書をまたぐリンクを書き換えて、どの文書を指すかの情報を消してしまいます。sphinx-onefile はこの書き換えを止めて自分で直しているので、最新版だけでなく古い版でも確かめています。Docker のテスト（`docker compose run --rm test`）は最新の Sphinx だけです。
+
 ## このドキュメントのビルドと公開
 
 このドキュメントは `docs/` に MyST（Markdown）で書き、sphinx-onefile 自身で 1 ファイルに出力しています。
