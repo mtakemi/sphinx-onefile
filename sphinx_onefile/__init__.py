@@ -65,11 +65,24 @@ class OneFileBuilder(SingleFileHTMLBuilder):
     # document (e.g. "id2" for non-ASCII headings) collide, and cross-document
     # references take the invalid form "#document-X#anchor". Both are fixed here.
     # ------------------------------------------------------------------
+    def fix_refuris(self, tree: nodes.Node) -> None:
+        # Sphinx < 8.2 calls this from assemble_doctree, _get_local_toctree and
+        # get_doc_context. It rewrites "#document-X#anchor" to "<root>.html#anchor"
+        # (8.1: "#anchor"), which drops the target document, so links to same-named
+        # headings in different files all point at the first one ("#id1").
+        # Keep the original form; _fix_uri resolves it. (8.2+ no longer calls it.)
+        pass
+
     def assemble_doctree(self) -> nodes.document:
         tree = super().assemble_doctree()
         root = self.config.root_doc
         idmap: dict[tuple[str, str], str] = {}
         used: set[str] = set()
+        # (doc, original id) pairs already placed. An id can repeat inside one document
+        # (e.g. a heading in MyST's eval-rst block also gets "id1"; docutils warns
+        # "Duplicate ID"). References in that document mean the first one, so a later
+        # repeat is renamed to keep the page valid but does not redirect references.
+        seen: set[tuple[str, str]] = set()
 
         def rename(node: nodes.Node, doc: str) -> None:
             if isinstance(node, addnodes.start_of_file):
@@ -83,7 +96,9 @@ class OneFileBuilder(SingleFileHTMLBuilder):
                         new, n = base, 2
                         while new in used:
                             new, n = "%s-%d" % (base, n), n + 1
-                        idmap[(doc, old)] = new
+                        if (doc, old) not in seen:
+                            idmap[(doc, old)] = new
+                    seen.add((doc, old))
                     used.add(new)
                     new_ids.append(new)
                 node["ids"] = new_ids
@@ -147,12 +162,22 @@ class OneFileBuilder(SingleFileHTMLBuilder):
             return "#" + idmap.get((doc, uri[1:]), uri[1:])
         return uri
 
-    def _get_local_toctree(self, docname: str, collapse: bool = True, **kwargs: Any) -> str:
-        html = super()._get_local_toctree(docname, collapse, **kwargs)
+    def _fix_toc_html(self, html: str, docname: str) -> str:
         idmap = getattr(self, "_idmap", {})
         return _HREF_DOC_ANCHOR.sub(
             lambda m: 'href="%s"' % self._fix_uri(m.group(1), docname, idmap), html
         )
+
+    # The toctree() template function (onefile / rtd / alabaster themes)
+    def _get_local_toctree(self, docname: str, collapse: bool = True, **kwargs: Any) -> str:
+        return self._fix_toc_html(super()._get_local_toctree(docname, collapse, **kwargs), docname)
+
+    # The "toc" template variable (localtoc.html of basic / classic and similar themes)
+    def get_doc_context(self, docname: str, body: str, metatags: str) -> dict[str, Any]:
+        ctx = super().get_doc_context(docname, body, metatags)
+        if ctx.get("toc"):
+            ctx["toc"] = self._fix_toc_html(ctx["toc"], docname)
+        return ctx
 
 
 def _output_name(app: Sphinx) -> str:
