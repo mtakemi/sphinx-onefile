@@ -7,25 +7,30 @@
 
 ## pip でインストールする
 
-GitHub から pip でインストールします。
+PyPI から pip でインストールします。
 
 ```powershell
-pip install "git+https://github.com/mtakemi/sphinx-onefile.git"
+pip install sphinx-onefile
 ```
 
 Markdown（MyST）で書く場合は、`myst-parser` も一緒に入れます。
 
 ```powershell
-pip install "sphinx-onefile[myst] @ git+https://github.com/mtakemi/sphinx-onefile.git"
+pip install "sphinx-onefile[myst]"
 ```
 
 ## バージョンを固定する
 
-タグやコミットを `@` の後ろに付けます（例: `...sphinx-onefile.git@v0.1.0`）。
-`requirements.txt` にも同じ書き方で書けます。
+`==` でバージョンを指定します。`requirements.txt` にも同じ書き方で書けます。
 
 ```text
-sphinx-onefile @ git+https://github.com/mtakemi/sphinx-onefile.git@v0.1.0
+sphinx-onefile==0.1.0
+```
+
+リリース前の最新版を試す場合は、GitHub から直接インストールできます（`@` の後ろにタグやコミットも指定できます）。
+
+```powershell
+pip install "git+https://github.com/mtakemi/sphinx-onefile.git"
 ```
 
 `conf.py` で、使う版の下限を Sphinx に確かめさせることもできます（Sphinx 標準の `needs_extensions`）。

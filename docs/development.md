@@ -24,11 +24,14 @@ docker compose build --build-arg WITH_GRAPHVIZ=true full
 
 ## 自動テスト
 
-`tests/` に pytest のテストがあります。Sphinx 公式のテスト用の仕組み（`sphinx.testing`）を使い、`tests/roots/test-basic/` を `onefile` ビルダーでビルドして出力を確かめます。
+`tests/` に pytest のテストがあります。Sphinx 公式のテスト用の仕組み（`sphinx.testing`）を使い、`tests/roots/` の下のテスト用プロジェクトを `onefile` ビルダーでビルドして出力を確かめます。
+
+- `test-basic/`: reStructuredText の基本構成（文書をまたぐ参照、番号、図、添付）
+- `test-myst/`: MyST（Markdown）。日本語の見出しで、ファイルごとに `id1` などが重複する構成
 
 | テスト | 確かめること |
 | --- | --- |
-| `test_build.py` | 外部ファイルを参照しない 1 ファイルになる / ID が重複せず、ページ内リンクの飛び先がすべてある / 見出し番号・図番号 / 図のクリック拡大 / JS なしの出力 / 設定値の警告と `suppress_warnings` / 画面の文字の翻訳 |
+| `test_build.py` | 外部ファイルを参照しない 1 ファイルになる / ID が重複せず、ページ内リンクの飛び先がすべてある / サイドバー目次の項目が正しい見出しを指す（`toc` 変数を使うテーマを含む） / 見出し番号・図番号 / 図のクリック拡大 / JS なしの出力 / 設定値の警告と `suppress_warnings` / 画面の文字の翻訳 |
 | `test_bundle.py` | 埋め込み処理で属性値をエスケープする |
 
 Docker で実行します（ソースをマウントするので、コードを変えてもイメージの作り直しは不要です）。
@@ -37,7 +40,19 @@ Docker で実行します（ソースをマウントするので、コードを�
 docker compose run --rm test
 ```
 
-Docker を使わない場合は、`pip install -e ".[test]"` のあとで `pytest` を実行します。
+Docker を使わない場合は、`pip install -e ".[test,myst]"` のあとで `pytest` を実行します（myst-parser がないと MyST のテストはスキップされます）。
+
+### 複数の Sphinx での自動テスト
+
+`main` への push と pull request のたびに、GitHub Actions（`.github/workflows/tests.yml`）が次の組み合わせでテストします。
+
+| Sphinx | Python | 理由 |
+| --- | --- | --- |
+| 7.4 | 3.10 | 7 系の最終版。対応する Python の下限 |
+| 8.1 | 3.12 | singlehtml がリンクを書き換える処理（`fix_refuris`）を呼ぶ最後の版 |
+| 最新 | 最新 | pip が入れる最新版 |
+
+Sphinx 8.1 までは、singlehtml が文書をまたぐリンクを書き換えて、どの文書を指すかの情報を消してしまいます。sphinx-onefile はこの書き換えを止めて自分で直しているので、最新版だけでなく古い版でも確かめています。Docker のテスト（`docker compose run --rm test`）は最新の Sphinx だけです。
 
 ## このドキュメントのビルドと公開
 

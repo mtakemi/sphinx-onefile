@@ -1,0 +1,45 @@
+# push / pull request のたびに、サポートする Sphinx の範囲で自動テスト (tests/) を実行する。
+#   7.4 … 7 系の最終版。8.1 までは singlehtml が fix_refuris でリンクを書き換えるので、その対策を確かめる
+#   8.1 … fix_refuris を呼ぶ最後の版
+#   最新 … pip が入れる最新版
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Sphinx ${{ matrix.sphinx }} / Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - sphinx: "7.4"
+            python: "3.10"  # 対応する Python の下限
+          - sphinx: "8.1"
+            python: "3.12"
+          - sphinx: latest
+            python: "3.x"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install
+        run: |
+          if [ "${{ matrix.sphinx }}" = latest ]; then spec="sphinx"; else spec="sphinx==${{ matrix.sphinx }}.*"; fi
+          python -m pip install --upgrade pip
+          python -m pip install "$spec" -e ".[test,myst]"
+          python -m pip list | grep -iE "^(sphinx|myst-parser|docutils) "
+
+      - name: Test
+        run: python -m pytest -v

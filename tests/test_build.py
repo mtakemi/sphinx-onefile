@@ -1,5 +1,6 @@
-"""onefile ビルダーで tests/roots/test-basic をビルドし、出力を確かめる。"""
+"""onefile ビルダーで tests/roots/ のテスト用プロジェクトをビルドし、出力を確かめる。"""
 
+import importlib.util
 import re
 
 import pytest
@@ -41,6 +42,17 @@ def test_ids_are_unique_and_links_resolve(app):
     assert len(refs) == 2 and refs[0] != refs[1]
 
 
+@pytest.mark.sphinx("onefile", testroot="basic", confoverrides={"onefile_theme": "classic"})
+def test_toc_variable_links_resolve(app):
+    # classic テーマのサイドバー (localtoc.html) は toctree() ではなく toc 変数を使う
+    html = _build(app)
+    ids = set(_ID.findall(html))
+
+    assert "#document-a#" not in html
+    missing = {a for a in _HREF_ANCHOR.findall(html) if a not in ids}
+    assert not missing
+
+
 @pytest.mark.sphinx("onefile", testroot="basic")
 def test_section_and_figure_numbers(app):
     html = _build(app)
@@ -69,7 +81,12 @@ def test_no_js(app):
     assert 'class="of-zoom"' in html  # 拡大は CSS だけで動く
 
 
-@pytest.mark.sphinx("onefile", testroot="basic", confoverrides={"onefile_zoom_images": "bad"})
+@pytest.mark.sphinx(
+    "onefile",
+    testroot="basic",
+    # Sphinx 7 は既定で警告に [type.subtype] を付けない (8 から既定で付く)
+    confoverrides={"onefile_zoom_images": "bad", "show_warning_types": True},
+)
 def test_invalid_config_warns(app, warning):
     html = _build(app)
 
@@ -106,3 +123,35 @@ def test_zoom_ui_text_follows_language(app):
     assert 'aria-label="閉じる"' in html
     assert '"ホイールで拡大・ドラッグで移動・Esc で閉じる"' in html
     assert "__OF_ZOOM_HINT__" not in html
+
+
+_needs_myst = pytest.mark.skipif(
+    importlib.util.find_spec("myst_parser") is None, reason="myst-parser is not installed"
+)
+
+
+def _toc_targets(html: str) -> dict[str, str]:
+    """サイドバー目次の「見出し文字列 → リンク先 ID」"""
+    toc = html.split('class="of-toc"', 1)[1].split("</nav>", 1)[0]
+    return {text: href for href, text in re.findall(r'href="#([^"]+)">([^<]+)</a>', toc)}
+
+
+def _heading_of(html: str, id_: str) -> str:
+    """id を持つ要素の直後にある見出しの文字列"""
+    start = html.index('id="%s"' % id_)
+    return re.search(r"<h\d[^>]*>([^<]+)", html[start:]).group(1)
+
+
+@_needs_myst
+@pytest.mark.sphinx("onefile", testroot="myst")
+def test_toc_links_with_same_ids_in_other_files(app):
+    html = _build(app)
+    ids = _ID.findall(html)
+    toc = _toc_targets(html)
+
+    assert len(ids) == len(set(ids))
+    # 日本語の見出しは文書ごとに id1, id2 ... が振られる。どの目次項目も自分の見出しを指す。
+    # page1 の eval-rst 内の見出しも "id1" になる (同じ文書内の重複。docutils が警告する) が、
+    # 付け替えた側に "セクション" へのリンクを奪われない
+    for text in ("セクション", "基本の用法", "サブ項目１", "サブ項目２"):
+        assert _heading_of(html, toc[text]) == text
