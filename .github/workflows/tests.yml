@@ -1,4 +1,4 @@
-# push / pull request のたびに、サポートする Sphinx の範囲で自動テスト (tests/) を実行する。
+# push / pull request のたびと、リリース時 (release.yml) に、サポートする Sphinx の範囲で自動テスト (tests/) を実行する。
 #   7.4 … 7 系の最終版。8.1 までは singlehtml が fix_refuris でリンクを書き換えるので、その対策を確かめる
 #   8.1 … fix_refuris を呼ぶ最後の版
 #   最新 … pip が入れる最新版
@@ -9,6 +9,7 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  workflow_call:  # release.yml から呼ぶ
 
 permissions:
   contents: read

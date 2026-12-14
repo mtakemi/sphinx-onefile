@@ -1,0 +1,64 @@
+# v* タグの push で、テスト → ビルド → PyPI への公開を行う。手順は docs/development.md の「リリースする」を参照。
+# PyPI の Trusted Publishing を使うので、API トークンは登録しない。事前に次の設定をしておく。
+#   PyPI   … Publishing に mtakemi/sphinx-onefile、ワークフロー release.yml、環境 pypi を登録する
+#   GitHub … Settings → Environments に pypi を作る（承認者と、公開できるタグ v* を設定）
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/tests.yml
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+
+      - name: Build
+        run: |
+          python -m pip install --upgrade build twine
+          python -m build
+          python -m twine check --strict dist/*
+
+      # 同じ版は二度とアップロードできないので、タグの付け間違いをここで止める
+      - name: Check that the tag matches __version__
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          ls dist
+          if [ ! -f "dist/sphinx_onefile-${version}.tar.gz" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match __version__ in sphinx_onefile/__init__.py"
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  # id-token の権限は、公開だけを行うこのジョブに限る
+  publish:
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    environment:
+      name: pypi
+      url: https://pypi.org/project/sphinx-onefile/
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@release/v1

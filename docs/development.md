@@ -70,7 +70,33 @@ docker compose run --rm docs
 2. このドキュメントとサンプル 2 つをビルドする
 3. このドキュメントを `index.html`、サンプルを `examples/` に置いて公開する
 
-## 版を上げる
+## リリースする
 
 版番号は `sphinx_onefile/__init__.py` の `__version__` だけで管理しています（`pyproject.toml` はここを読みます）。
-版を上げるときは `__version__` を書き換えて、同じ番号の git タグ（`v0.2.0` など）を付けます。
+`v` で始まるタグを push すると、GitHub Actions（`.github/workflows/release.yml`）がテストとビルドを行い、PyPI に公開します。
+
+1. `__version__` を新しい版番号に書き換える
+2. `CHANGELOG.md` の `[Unreleased]` の内容を、新しい版の見出し（版番号と公開日）の下に移す。末尾の比較用リンクも更新する
+3. 変更を `main` にマージし、テストが成功したことを確かめる
+4. `main` の最新のコミットに、`__version__` と同じ番号のタグを付けて push する
+
+   ```powershell
+   git switch main
+   ```
+   ```powershell
+   git pull
+   ```
+   ```powershell
+   git tag v0.1.0
+   ```
+   ```powershell
+   git push origin v0.1.0
+   ```
+
+5. GitHub の Actions の画面で、`pypi` 環境への公開を承認する
+6. `pip install` で新しい版が入ることを確かめ、GitHub の Releases にタグのリリースを作る
+
+タグと `__version__` が違うときは、公開の前にワークフローが失敗します。
+一度公開した版のファイルは、削除しても同じ版番号ではアップロードし直せません。修正するときは版番号を上げます。
+
+PyPI には [Trusted Publishing](https://docs.pypi.org/trusted-publishers/) で公開するので、API トークンは使いません。
