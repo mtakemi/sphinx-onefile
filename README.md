@@ -12,7 +12,7 @@ Send that one file by email or share it on OneDrive / SharePoint / Teams, and th
 
 ## Features
 
-- **Self-contained**: CSS, images, fonts, and attachments are embedded, so the file does not depend on any external files
+- **Self-contained**: CSS, images, fonts, and attachments are embedded, so the file can be viewed on its own (images at external URLs can be embedded too, with `onefile_embed_remote_images = True`)
 - **Works without JavaScript**: the fixed table of contents in the sidebar and click-to-zoom for diagrams use only CSS
 - **Click-to-zoom diagrams**: click a PlantUML / Mermaid / Graphviz diagram to enlarge it to fill the screen
 - **Links keep working on a single page**: cross-document references, duplicate IDs, section numbers, and figure numbers are fixed

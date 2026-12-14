@@ -24,6 +24,7 @@ _OBJECT_DATA = re.compile(r"(<object\b[^>]*?\bdata\s*=\s*)([\"'])(.*?)\2", re.I 
 _A_TAG = re.compile(r"<a\b[^>]*>", re.I | re.S)
 _CSS_IMPORT = re.compile(r"@import\s+(?:url\(\s*)?([\"'])([^\"']+)\1\s*\)?\s*([^;]*);")
 _CSS_URL = re.compile(r"url\(\s*([\"']?)([^\"')]+)\1\s*\)")
+_REMOTE_URL = re.compile(r"\s*(?:https?:)?//", re.I)
 _LEFTOVER = re.compile(r"\b(?:src|href|data)\s*=\s*[\"']((?:_static|_images|_downloads|_sources)/[^\"']*)", re.I)
 
 
@@ -38,6 +39,7 @@ class BundleReport:
     images: int = 0
     downloads: int = 0
     unresolved: list[str] = field(default_factory=list)
+    remote_images: list[str] = field(default_factory=list)  # external image URLs left as they are
 
 
 class _Resolver:
@@ -171,6 +173,9 @@ def bundle_html(
     def repl_src(m: re.Match[str]) -> str:
         path = resolver.local_path(m.group(3), root)
         if path is None:
+            url = _html.unescape(m.group(3)).strip()
+            if _REMOTE_URL.match(url) and url not in report.remote_images:
+                report.remote_images.append(url)
             return m.group(0)
         report.images += 1
         return "%s%s%s%s" % (m.group(1), m.group(2), resolver.data_uri(path), m.group(2))

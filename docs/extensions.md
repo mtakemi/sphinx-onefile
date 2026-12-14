@@ -13,6 +13,12 @@
 
 rst と md を混ぜて書いても、rst だけで書いても動きます。
 
+## Font Awesome のライセンス
+
+アイコンを使うと、出力した HTML に Font Awesome 4.7 のフォント（SIL OFL 1.1）と CSS（MIT License）が入ります。
+HTML の中に出典とライセンスの表示を残しているので、消さずに配布してください。
+フォントは sphinx_rtd_theme に付属のものを使い、sphinx-onefile のパッケージには含めていません。
+
 ## Read the Docs テーマのまま 1 ファイルにする
 
 `onefile_theme = "sphinx_rtd_theme"` も使えます。JS なしでもレイアウトは崩れませんが、`onefile` テーマと比べて次の点が劣ります。

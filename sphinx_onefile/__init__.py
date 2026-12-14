@@ -21,7 +21,7 @@ from sphinx.application import Sphinx
 from sphinx.builders.singlehtml import SingleFileHTMLBuilder
 from sphinx.util import logging
 
-from . import fontawesome, zoom
+from . import fontawesome, remote_images, zoom
 from .bundle import bundle_html
 from .translator import OneFileTranslator
 
@@ -248,6 +248,21 @@ def _on_build_finished(app: Sphinx, exception: Exception | None) -> None:
         logger.warning(
             "onefile: could not embed local reference: %s", ref, type="onefile", subtype="unresolved"
         )
+    if report.remote_images:
+        urls = ", ".join(report.remote_images)
+        if app.config.onefile_embed_remote_images:
+            logger.warning(
+                "onefile: could not embed external images: %s",
+                urls,
+                type="onefile",
+                subtype="remote_image",
+            )
+        else:
+            logger.info(
+                "onefile: external images are not embedded"
+                " (set onefile_embed_remote_images = True to embed them): %s",
+                urls,
+            )
     size_kb = dest.stat().st_size / 1024
     logger.info(
         "onefile: wrote %s (%.0f KB; embedded %d CSS, %d images, %d downloads; %d zoomable figures)",
@@ -271,11 +286,14 @@ def setup(app: Sphinx) -> dict[str, Any]:
     app.add_config_value("onefile_theme_options", {}, "html", [dict])
     app.add_config_value("onefile_enhance_js", True, "html", [bool])
     app.add_config_value("onefile_embed_downloads", True, "html", [bool])
+    # Download images at external URLs during the build and embed them
+    app.add_config_value("onefile_embed_remote_images", False, "html", [bool])
     app.add_config_value("onefile_fontawesome", True, "html", [bool])
     app.add_config_value("onefile_text_fonts", False, "html", [bool])
     # Click-to-zoom: "diagrams" (PlantUML / Mermaid / Graphviz) / "all" (every image) / "none"
     app.add_config_value("onefile_zoom_images", "diagrams", "html", [str, type(None)])
     app.add_config_value("onefile_max_download_bytes", 10 * 1024 * 1024, "html", [int])
 
+    app.connect("builder-inited", remote_images.register)
     app.connect("build-finished", _on_build_finished)
     return {"version": __version__, "parallel_read_safe": True, "parallel_write_safe": True}

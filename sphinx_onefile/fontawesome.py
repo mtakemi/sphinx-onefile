@@ -4,6 +4,9 @@ sphinx-fontawesome only emits <em class="fa fa-xxx">; the CSS and font are left 
 the theme (sphinx_rtd_theme). The onefile theme has neither, so the Font Awesome 4.7
 font and icon definitions are taken from the installed sphinx_rtd_theme, and CSS is
 generated only for the icons actually used in the document.
+
+Font Awesome 4.7 is by Dave Gandy (font: SIL OFL 1.1, CSS: MIT License). _BASE_CSS is based
+on its CSS. The notice is also written to the output, which contains the font.
 """
 
 from __future__ import annotations
@@ -17,6 +20,7 @@ _CONTENT_RULE = re.compile(r'([^{}]+)\{content:"([^"]*)"\}')
 _ICON_SELECTOR = re.compile(r"\s*\.fa-([a-z0-9-]+):before\s*")
 
 _BASE_CSS = """\
+/*! Font Awesome 4.7.0 by @davegandy - https://fontawesome.com/v4 - License - https://fontawesome.com/v4/license (Font: SIL OFL 1.1, CSS: MIT License) */
 @font-face{font-family:FontAwesome;src:url("data:font/woff2;base64,%s") format("woff2");font-weight:400;font-style:normal}
 .fa{display:inline-block;font:normal normal normal 14px/1 FontAwesome;font-size:inherit;font-style:normal;text-rendering:auto;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .fa-lg{font-size:1.3333em;line-height:.75em;vertical-align:-15%%}
