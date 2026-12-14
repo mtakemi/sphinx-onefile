@@ -24,7 +24,7 @@ pip install "sphinx-onefile[myst]"
 `==` でバージョンを指定します。`requirements.txt` にも同じ書き方で書けます。
 
 ```text
-sphinx-onefile==0.1.0
+sphinx-onefile==0.2.0
 ```
 
 リリース前の最新版を試す場合は、GitHub から直接インストールできます（`@` の後ろにタグやコミットも指定できます）。

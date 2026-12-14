@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-14
+
 ### 追加
 
 - 設定値 `onefile_embed_remote_images`: 外部 URL の画像をビルド時にダウンロードして埋め込む（既定は `False`）
@@ -28,5 +30,6 @@
 - 日本語メッセージ（`locale/ja`）
 - オプション依存 `myst`（myst-parser）、`test`（pytest）
 
-[Unreleased]: https://github.com/mtakemi/sphinx-onefile/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/mtakemi/sphinx-onefile/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/mtakemi/sphinx-onefile/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mtakemi/sphinx-onefile/releases/tag/v0.1.0
