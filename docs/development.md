@@ -28,12 +28,17 @@ docker compose build --build-arg WITH_GRAPHVIZ=true full
 
 - `test-basic/`: reStructuredText の基本構成（文書をまたぐ参照、番号、図、添付）
 - `test-remote/`: 外部 URL の画像（テストの中で立てた HTTP サーバーから取得する）
+- `test-rawhtml/`: HTML の `<img>` タグで直接書いた画像
+- `test-video/`: 動画
 - `test-myst/`: MyST（Markdown）。日本語の見出しで、ファイルごとに `id1` などが重複する構成
 
 | テスト | 確かめること |
 | --- | --- |
 | `test_build.py` | 外部ファイルを参照しない 1 ファイルになる / ID が重複せず、ページ内リンクの飛び先がすべてある / サイドバー目次の項目が正しい見出しを指す（`toc` 変数を使うテーマを含む） / 見出し番号・図番号 / 図のクリック拡大 / JS なしの出力 / 設定値の警告と `suppress_warnings` / 画面の文字の翻訳 |
 | `test_remote_images.py` | 外部 URL の画像の埋め込みの ON / OFF、取得できない画像の警告 |
+| `test_raw_html.py` | HTML の `<img>` タグで直接書いた画像の埋め込み、見つからない画像の警告 |
+| `test_video.py` | 動画の埋め込みの ON / OFF、上限サイズ、見つからない動画の警告 |
+| `test_leftovers.py` | 埋め込まれずに残った参照の検出と通知 |
 | `test_bundle.py` | 埋め込み処理で属性値をエスケープする |
 
 Docker で実行します（ソースをマウントするので、コードを変えてもイメージの作り直しは不要です）。

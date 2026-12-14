@@ -155,3 +155,29 @@ def test_toc_links_with_same_ids_in_other_files(app):
     # 付け替えた側に "セクション" へのリンクを奪われない
     for text in ("セクション", "基本の用法", "サブ項目１", "サブ項目２"):
         assert _heading_of(html, toc[text]) == text
+
+
+@pytest.mark.sphinx("onefile", testroot="basic", confoverrides={"onefile_embed_downloads": False})
+def test_downloads_off(app, status, warning):
+    html = _build(app)
+    path = re.search(r'href="(_downloads/[^"]+/attachment\.txt)"', html).group(1)
+
+    assert (app.outdir / path).is_file()
+    assert "not embedded (onefile_embed_downloads = False)" in status.getvalue()
+    assert "in the same folder structure:\n  " + path in status.getvalue()
+    assert "WARNING" not in warning.getvalue()
+
+
+@pytest.mark.sphinx(
+    "onefile",
+    testroot="basic",
+    confoverrides={"onefile_max_download_bytes": 1, "show_warning_types": True},
+)
+def test_large_downloads(app, status, warning):
+    html = _build(app)
+
+    assert 'href="_downloads/' in html
+    assert "download is larger than onefile_max_download_bytes (1 bytes)" in warning.getvalue()
+    assert "[onefile.download]" in warning.getvalue()
+    assert "onefile.unresolved" not in warning.getvalue()
+    assert "share these files together with out.html" in status.getvalue()

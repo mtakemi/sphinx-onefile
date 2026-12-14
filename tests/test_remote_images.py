@@ -27,7 +27,7 @@ def server():
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             requested.append(self.path)
-            body = _PAGES.get(self.path)
+            body = _PAGES.get(self.path.split("?")[0])
             self.send_response(404 if body is None else 200)
             self.end_headers()
             self.wfile.write(body or b"")
@@ -82,15 +82,16 @@ def test_embed(app, server, warning):
     assert images["png"] == "data:image/png;base64," + base64.b64encode(_PNG).decode()
     # 拡張子から種類が分からない SVG も、SVG として埋め込む
     assert images["badge"].startswith("data:image/svg+xml;base64,")
-    # 取得できない画像、画像でない応答、<img> で直接書いた画像は URL のまま残して警告する
+    # 取得できない画像、画像でない応答は URL のまま残して警告する
     assert images["login"] == "/login"
     assert images["internal"] == "/internal.png"
     assert images["missing"] == "/missing.png"
-    assert images["raw"] == "/pic.png?raw=1&amp;x=2"
+    # <img> で直接書いた画像も埋め込む
+    assert images["raw"] == images["png"]
     text = warning.getvalue()
     assert text.count("the URL did not return an image") == 2
     left = re.search(r"could not embed external images: (.*)", text).group(1)
-    assert all(s in left for s in ("/login", "/internal.png", "/missing.png", "/pic.png?raw=1&x=2"))
+    assert all(s in left for s in ("/login", "/internal.png", "/missing.png"))
     assert "[onefile.remote_image]" in text
 
 

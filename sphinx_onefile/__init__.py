@@ -21,7 +21,7 @@ from sphinx.application import Sphinx
 from sphinx.builders.singlehtml import SingleFileHTMLBuilder
 from sphinx.util import logging
 
-from . import fontawesome, remote_images, zoom
+from . import fontawesome, raw_html, remote_images, zoom
 from .bundle import bundle_html
 from .translator import OneFileTranslator
 
@@ -191,6 +191,17 @@ def _output_name(app: Sphinx) -> str:
     return name
 
 
+def _collect_scripts(
+    app: Sphinx, pagename: str, templatename: str, context: dict[str, Any], doctree: nodes.document | None
+) -> None:
+    """Remember the scripts that conf.py or extensions (e.g. MathJax) wanted to load, to report them."""
+    if app.builder.name != "onefile":
+        return
+    own = {"_static/" + (f if isinstance(f, str) else f[0]) for f in app.config.html_js_files}
+    names = [str(getattr(js, "filename", None) or "") for js in context.get("script_files", [])]
+    app.builder.onefile_scripts = [n for n in names if "://" in n or n in own]  # type: ignore[attr-defined]
+
+
 def _on_build_finished(app: Sphinx, exception: Exception | None) -> None:
     if exception is not None or app.builder.name != "onefile":
         return
@@ -241,6 +252,9 @@ def _on_build_finished(app: Sphinx, exception: Exception | None) -> None:
         text_fonts=app.config.onefile_text_fonts,
         embed_downloads=app.config.onefile_embed_downloads,
         max_download_bytes=app.config.onefile_max_download_bytes,
+        embed_videos=app.config.onefile_embed_videos,
+        max_video_bytes=app.config.onefile_max_video_bytes,
+        root_doc=app.config.root_doc,
     )
     dest.write_text(html, encoding="utf-8")
 
@@ -248,6 +262,26 @@ def _on_build_finished(app: Sphinx, exception: Exception | None) -> None:
         logger.warning(
             "onefile: could not embed local reference: %s", ref, type="onefile", subtype="unresolved"
         )
+    for kind, option, paths in (
+        ("video", "onefile_max_video_bytes", report.large_videos),
+        ("download", "onefile_max_download_bytes", report.large_downloads),
+    ):
+        for path in paths:
+            logger.warning(
+                "onefile: %s is larger than %s (%d bytes), not embedded: %s",
+                kind,
+                option,
+                app.config[option],
+                path,
+                type="onefile",
+                subtype=kind,
+            )
+    for option, paths in (
+        ("onefile_embed_videos", report.skipped_videos),
+        ("onefile_embed_downloads", report.skipped_downloads),
+    ):
+        if paths:
+            logger.info("onefile: not embedded (%s = False): %s", option, ", ".join(paths))
     if report.remote_images:
         urls = ", ".join(report.remote_images)
         if app.config.onefile_embed_remote_images:
@@ -263,16 +297,28 @@ def _on_build_finished(app: Sphinx, exception: Exception | None) -> None:
                 " (set onefile_embed_remote_images = True to embed them): %s",
                 urls,
             )
+    if report.external:
+        logger.info("onefile: external files are not embedded: %s", ", ".join(report.external))
+    scripts = list(dict.fromkeys([*getattr(app.builder, "onefile_scripts", []), *report.removed_scripts]))
+    if scripts:
+        logger.info("onefile: JavaScript files are not included: %s", ", ".join(scripts))
     size_kb = dest.stat().st_size / 1024
     logger.info(
-        "onefile: wrote %s (%.0f KB; embedded %d CSS, %d images, %d downloads; %d zoomable figures)",
+        "onefile: wrote %s (%.0f KB; embedded %d CSS, %d images, %d videos, %d downloads; %d zoomable figures)",
         dest,
         size_kb,
         report.css,
         report.images,
+        report.videos,
         report.downloads,
         zoom_count,
     )
+    if report.companions:
+        logger.info(
+            "onefile: share these files together with %s, in the same folder structure:\n  %s",
+            dest.name,
+            "\n  ".join(report.companions),
+        )
 
 
 def setup(app: Sphinx) -> dict[str, Any]:
@@ -286,6 +332,9 @@ def setup(app: Sphinx) -> dict[str, Any]:
     app.add_config_value("onefile_theme_options", {}, "html", [dict])
     app.add_config_value("onefile_enhance_js", True, "html", [bool])
     app.add_config_value("onefile_embed_downloads", True, "html", [bool])
+    # Embed local videos (<video>) up to the size limit per file
+    app.add_config_value("onefile_embed_videos", True, "html", [bool])
+    app.add_config_value("onefile_max_video_bytes", 10 * 1024 * 1024, "html", [int])
     # Download images at external URLs during the build and embed them
     app.add_config_value("onefile_embed_remote_images", False, "html", [bool])
     app.add_config_value("onefile_fontawesome", True, "html", [bool])
@@ -295,5 +344,8 @@ def setup(app: Sphinx) -> dict[str, Any]:
     app.add_config_value("onefile_max_download_bytes", 10 * 1024 * 1024, "html", [int])
 
     app.connect("builder-inited", remote_images.register)
+    app.connect("builder-inited", raw_html.register)
+    # After the extensions that add scripts in this event
+    app.connect("html-page-context", _collect_scripts, priority=900)
     app.connect("build-finished", _on_build_finished)
     return {"version": __version__, "parallel_read_safe": True, "parallel_write_safe": True}

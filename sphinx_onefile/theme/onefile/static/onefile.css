@@ -190,7 +190,7 @@ a.headerlink:hover { color: var(--of-accent); }
 /* Briefly highlight the heading jumped to from the TOC, using :target (no JS needed) */
 section:target > :is(h1, h2, h3, h4) { color: var(--of-accent); }
 
-img { max-width: 100%; height: auto; }
+img, video { max-width: 100%; height: auto; }
 
 hr { border: 0; border-top: 1px solid var(--of-border); margin: 2rem 0; }
 

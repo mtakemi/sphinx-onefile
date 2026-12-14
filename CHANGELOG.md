@@ -5,6 +5,25 @@
 
 ## [Unreleased]
 
+### 追加
+
+- ローカルの動画（`<video>`）を 10 MB まで埋め込む。設定値 `onefile_embed_videos`（既定は `True`）と `onefile_max_video_bytes` で変えられる
+
+- 埋め込まない動画や添付ファイルがあるとき、HTML と一緒に配るファイルの一覧を表示
+
+### 変更
+
+- `onefile_embed_downloads = False` で埋め込まない添付ファイルは、警告ではなくログに表示
+- 上限より大きい添付ファイルの警告の種類を、`onefile.unresolved` から `onefile.download` に変更
+
+### 修正
+
+- HTML の `<img>` タグで直接書いたローカルの画像が、埋め込まれず表示もされない問題を修正。画像へのリンク（`<a href>`）も直す
+- `onefile_embed_remote_images = True` で、HTML の `<img>` タグで直接書いた外部 URL の画像も埋め込む
+- `onefile_theme` に他のテーマを指定したとき、`html_favicon` のアイコンを埋め込む
+- 埋め込めなかったローカルのファイル（画像、音声、`<iframe>`、直接書いたリンク、CSS の中の画像など）があるとき、必ず警告を出す
+- 埋め込まれていない外部のファイルと、読み込まない JavaScript を、ビルド時に表示
+
 ## [0.2.0] - 2026-12-14
 
 ### 追加

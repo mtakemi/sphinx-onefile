@@ -34,3 +34,18 @@ def test_media_attribute_is_escaped(tmp_path):
     assert report.css == 2
     assert '<style media="print&quot; onload=&quot;alert(1)">' in html
     assert '<style media="screen &amp; x">' in html  # 二重にエスケープしない
+
+
+def test_favicon_is_embedded_and_preload_is_removed(tmp_path):
+    (tmp_path / "_static").mkdir()
+    (tmp_path / "_static" / "i.svg").write_text("<svg/>")
+    (tmp_path / "_static" / "x.js").write_text("")
+    src = (
+        '<link rel="prefetch" href="_static/i.svg" as="image"><link rel="icon" href="_static/i.svg"><link rel="preload" as="script" href="_static/x.js?v=1">'
+        '<script src="_static/x.js"></script>'
+    )
+
+    html, report = bundle_html(src, outdir=tmp_path)
+
+    assert html == '<link rel="icon" href="data:image/svg+xml;base64,PHN2Zy8+">'
+    assert not report.unresolved and not report.removed_scripts
