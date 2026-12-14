@@ -25,7 +25,7 @@ from . import fontawesome, raw_html, remote_images, zoom
 from .bundle import bundle_html
 from .translator import OneFileTranslator
 
-__version__ = "0.2.0"  # The single source of the version (pyproject.toml reads it from here)
+__version__ = "0.3.0"  # The single source of the version (pyproject.toml reads it from here)
 
 logger = logging.getLogger(__name__)
 THEME_DIR = Path(__file__).parent / "theme" / "onefile"

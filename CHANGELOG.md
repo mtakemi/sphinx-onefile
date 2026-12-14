@@ -5,10 +5,11 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-14
+
 ### 追加
 
 - ローカルの動画（`<video>`）を 10 MB まで埋め込む。設定値 `onefile_embed_videos`（既定は `True`）と `onefile_max_video_bytes` で変えられる
-
 - 埋め込まない動画や添付ファイルがあるとき、HTML と一緒に配るファイルの一覧を表示
 
 ### 変更
@@ -49,6 +50,7 @@
 - 日本語メッセージ（`locale/ja`）
 - オプション依存 `myst`（myst-parser）、`test`（pytest）
 
-[Unreleased]: https://github.com/mtakemi/sphinx-onefile/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/mtakemi/sphinx-onefile/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/mtakemi/sphinx-onefile/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/mtakemi/sphinx-onefile/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mtakemi/sphinx-onefile/releases/tag/v0.1.0
