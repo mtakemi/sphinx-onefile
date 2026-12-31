@@ -1,10 +1,10 @@
-project = "サンプル運用マニュアル"
+project = "Sample Operations Manual"
 copyright = "2026, Example Team"
-language = "ja"
+language = "en"
 
 extensions = [
-    "myst_parser",      # Markdown (.md) を書ける
-    "sphinx_onefile",   # sphinx-build -b onefile で 1 ファイル HTML を出力
+    "myst_parser",      # To write in Markdown (.md)
+    "sphinx_onefile",   # sphinx-build -b onefile writes a single HTML file
 ]
 
 source_suffix = {".rst": "restructuredtext", ".md": "markdown"}
@@ -18,4 +18,4 @@ html_last_updated_fmt = "%Y-%m-%d"
 # --- sphinx-onefile ---
 onefile_filename = "basic.html"
 # onefile_theme_options = {"toc_maxdepth": "2"}
-# onefile_enhance_js = False   # JS を一切含めたくない場合
+# onefile_enhance_js = False   # To include no JS at all

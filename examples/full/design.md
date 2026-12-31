@@ -1,35 +1,35 @@
-# 設計
+# Design
 
-## シーケンス
+## Sequence
 
 ```{uml}
 @startuml
-actor 利用者
-participant "Web フロント" as web
-participant "API サーバー" as api
+actor User
+participant "Web front end" as web
+participant "API server" as api
 database DB
-利用者 -> web : 画面操作
-web -> api : REST 呼び出し
+User -> web : operate the screen
+web -> api : REST call
 api -> DB : SQL
-DB --> api : 結果
+DB --> api : result
 api --> web : JSON
-web --> 利用者 : 表示
+web --> User : display
 @enduml
 ```
 
-## 状態遷移
+## State transitions
 
 ```{uml}
 @startuml
-[*] --> 受付
-受付 --> 処理中 : 開始
-処理中 --> 完了 : 成功
-処理中 --> エラー : 失敗
-エラー --> 処理中 : 再実行
-完了 --> [*]
+[*] --> Accepted
+Accepted --> Processing : start
+Processing --> Completed : success
+Processing --> Error : failure
+Error --> Processing : retry
+Completed --> [*]
 @enduml
 ```
 
-## 概要
+## Overview
 
-アイコン付きの説明 {fa}`cog` 設定、{fa}`warning` 注意。
+A description with icons: {fa}`cog` settings, {fa}`warning` caution.

@@ -1,39 +1,39 @@
-# インストール
+# Installation
 
-## 必要なもの
+## Requirements
 
-- Python 3.10 以上
-- Sphinx 7.3 以上
+- Python 3.10 or later
+- Sphinx 7.3 or later
 
-## pip でインストールする
+## Install with pip
 
-PyPI から pip でインストールします。
+Install from PyPI with pip.
 
 ```powershell
 pip install sphinx-onefile
 ```
 
-Markdown（MyST）で書く場合は、`myst-parser` も一緒に入れます。
+To write in Markdown (MyST), install `myst-parser` as well.
 
 ```powershell
 pip install "sphinx-onefile[myst]"
 ```
 
-## バージョンを固定する
+## Pin the version
 
-`==` でバージョンを指定します。`requirements.txt` にも同じ書き方で書けます。
+Specify the version with `==`. The same form works in `requirements.txt`.
 
 ```text
 sphinx-onefile==0.3.0
 ```
 
-リリース前の最新版を試す場合は、GitHub から直接インストールできます（`@` の後ろにタグやコミットも指定できます）。
+To try the latest unreleased version, you can install directly from GitHub (add `@` and a tag or commit at the end to choose one).
 
 ```powershell
 pip install "git+https://github.com/mtakemi/sphinx-onefile.git"
 ```
 
-`conf.py` で、使う版の下限を Sphinx に確かめさせることもできます（Sphinx 標準の `needs_extensions`）。
+You can also have Sphinx check the minimum version in `conf.py` (with Sphinx's standard `needs_extensions`).
 
 ```python
 needs_extensions = {"sphinx_onefile": "0.1"}

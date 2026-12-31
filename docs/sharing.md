@@ -1,14 +1,14 @@
-# OneDrive / SharePoint で共有する
+# Share on OneDrive / SharePoint
 
-- 出力した 1 ファイルをアップロードするだけで、OneDrive のブラウザ上のプレビューでもそのまま表示されます。
-- プレビューでは、ページ内リンクのクリックを OneDrive が横取りし、スクロールだけを行います。そのため、ハッシュ（`#…`）の変化に頼る仕組みは動きません。
-  sphinx-onefile の JS なしで動く機能（目次、図のクリック拡大）は、その影響を受けない作りにしています。
-- JS が動かない環境でも読めるので、メールの添付や、スクリプトを止めているビューアーでも表示が崩れません。
+- Just upload the output file, and it is displayed as is in OneDrive's browser preview too.
+- In the preview, OneDrive intercepts clicks on in-page links and only scrolls. Anything that relies on the hash (`#…`) changing therefore does not work.
+  The features of sphinx-onefile that work without JS (table of contents, click-to-zoom) are designed not to be affected by this.
+- The file can be read where JS does not run, so it also displays correctly as an email attachment or in a viewer that blocks scripts.
 
-## 埋め込まないファイルを一緒に配る
+## Share files that are not embedded
 
-上限より大きい動画や添付ファイルと、`onefile_embed_videos = False` / `onefile_embed_downloads = False` で埋め込まないことにしたものは、HTML の隣のファイルを参照します。
-一緒に配るファイルの一覧が、ビルドの最後に表示されます。
+Videos and attachments over the size limit, and those you chose not to embed with `onefile_embed_videos = False` / `onefile_embed_downloads = False`, are referenced as files next to the HTML.
+The files to share together are listed at the end of the build.
 
 ```text
 onefile: share these files together with manual.html, in the same folder structure:
@@ -16,7 +16,7 @@ onefile: share these files together with manual.html, in the same folder structu
   _downloads/0123abcd…/data.zip
 ```
 
-出力フォルダーから、HTML とこれらのファイルを同じフォルダー構成のまま取り出して、zip にします。
+Take the HTML and these files out of the output folder, keeping the same folder structure, and zip them.
 
 ```text
 manual.zip
@@ -28,5 +28,5 @@ manual.zip
       └─ data.zip
 ```
 
-- 受け取った人には、zip を展開してから HTML を開いてもらいます
-- OneDrive / SharePoint のプレビューでは、隣に置いたファイルを開けないことがあります。動画やファイルを OneDrive などに置き、その共有リンクを文書に書くほうが確実です
+- Ask the recipient to extract the zip before opening the HTML
+- The OneDrive / SharePoint preview may not be able to open files placed next to the HTML. It is more reliable to put the video or file on OneDrive or similar and write its sharing link in the document

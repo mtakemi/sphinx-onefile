@@ -1,12 +1,20 @@
-RTD構成サンプル
-===============
+RTD Setup Example
+=================
 
-|check| fontawesome の置換、:fa:`book` ロールの表示確認。
+English | `日本語 <https://mtakemi.github.io/sphinx-onefile/ja/examples/full.html>`__
+
+|check| Checks fontawesome substitutions and the :fa:`book` role.
 
 .. toctree::
    :maxdepth: 2
-   :caption: 目次
+   :caption: Contents
    :numbered:
 
    design
    ops
+
+.. toctree::
+   :hidden:
+   :caption: Language
+
+   日本語 <https://mtakemi.github.io/sphinx-onefile/ja/examples/full.html>

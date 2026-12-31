@@ -1,35 +1,35 @@
-# 使い方
+# Usage
 
-## 拡張を有効にする
+## Enable the extension
 
-`conf.py` の `extensions` に `sphinx_onefile` を追加します。
+Add `sphinx_onefile` to `extensions` in `conf.py`.
 
 ```python
 extensions = [
-    "myst_parser",      # Markdown を使う場合
+    "myst_parser",      # If you use Markdown
     "sphinx_onefile",
 ]
 ```
 
-rst だけで書く場合は `myst_parser` は要りません。
+If you write only in rst, you do not need `myst_parser`.
 
-## ビルドする
+## Build
 
-`onefile` ビルダーでビルドします。
+Build with the `onefile` builder.
 
 ```powershell
 sphinx-build -b onefile docs docs/_build/onefile
 ```
 
-`sphinx-quickstart` で作った `Makefile` / `make.bat` がある場合は、ビルダー名をそのまま指定できます（`singlehtml` ではなく `onefile`）。
+If you have a `Makefile` / `make.bat` created by `sphinx-quickstart`, you can pass the builder name as is (`onefile`, not `singlehtml`).
 
 ```powershell
 make onefile
 ```
 
-## 出力されるもの
+## Output
 
-`docs/_build/onefile/<project>.html` ができます。**共有するのはこの 1 ファイルだけです。**
-同じフォルダの `index.html` や `_static/`、`_images/` は途中で作られるファイルなので、渡す必要はありません。
+This creates `docs/_build/onefile/<project>.html`. **This one file is all you need to share.**
+The `index.html`, `_static/`, and `_images/` in the same folder are intermediate files, so you do not need to send them.
 
-ファイル名は `onefile_filename` で変えられます（[設定値](config.md)）。
+You can change the file name with `onefile_filename` ([Configuration](config.md)).

@@ -1,17 +1,18 @@
-# サンプル
+# Examples
 
-リポジトリの `examples/` にあるサンプルを、sphinx-onefile で出力したものです。
+These are the examples in `examples/` of the repository, output with sphinx-onefile.
 
-| サンプル | 内容 | 出力 |
+| Example | Description | Output |
 | --- | --- | --- |
-| `examples/basic/` | myst_parser だけの最小構成（Markdown の文書が数ページ） | <a href="https://mtakemi.github.io/sphinx-onefile/examples/basic.html">basic.html</a> |
-| `examples/full/` | rtd_theme / fontawesome / plantuml / autosectionlabel を組み合わせた構成（rst と md の混在、PlantUML の図、FA アイコン、文書をまたぐ参照、見出し番号） | <a href="https://mtakemi.github.io/sphinx-onefile/examples/full.html">full.html</a> |
+| `examples/basic/` | Minimal setup with only myst_parser (a few pages of Markdown) | <a href="https://mtakemi.github.io/sphinx-onefile/examples/basic.html">basic.html</a> |
+| `examples/full/` | Setup combining rtd_theme / fontawesome / plantuml / autosectionlabel (mixed rst and md, PlantUML diagrams, FA icons, cross-document references, section numbers) | <a href="https://mtakemi.github.io/sphinx-onefile/examples/full.html">full.html</a> |
 
-出力のリンクは、GitHub Pages で公開しているページから開いたときに使えます。
+The output links open the pages published on GitHub Pages.
+The Japanese versions are in `examples/basic-ja/` and `examples/full-ja/`.
 
-## 手元でビルドする
+## Build them yourself
 
-付属の `Dockerfile` と `compose.yaml` で、ホストに Python や Java を入れずにビルドできます。
+With the included `Dockerfile` and `compose.yaml`, you can build the examples without installing Python or Java on the host.
 
 ```powershell
 docker compose build
@@ -23,4 +24,5 @@ docker compose run --rm basic
 docker compose run --rm full
 ```
 
-それぞれ `examples/<名前>/_build/onefile/<名前>.html` に出力します。
+The output is `examples/basic/_build/onefile/basic.html` and `examples/full/_build/onefile/full.html`.
+For the Japanese versions, use the `basic-ja` and `full-ja` services.

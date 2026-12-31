@@ -7,7 +7,7 @@ Sphinx のドキュメントを、**CSS・画像・添付ファイルをすべ�
 
 メール添付や OneDrive / SharePoint / Teams で 1 ファイル渡すだけで、受け取った人はブラウザで開いて読めます。
 
-**📖 ドキュメント: [mtakemi.github.io/sphinx-onefile](https://mtakemi.github.io/sphinx-onefile/)**
+**📖 ドキュメント: [mtakemi.github.io/sphinx-onefile/ja](https://mtakemi.github.io/sphinx-onefile/ja/)**
 （このドキュメント自体が、sphinx-onefile で出力した 1 ファイルです）
 
 ## 特徴
@@ -22,8 +22,8 @@ Sphinx のドキュメントを、**CSS・画像・添付ファイルをすべ�
 
 | サンプル | 内容 |
 | --- | --- |
-| [basic.html](https://mtakemi.github.io/sphinx-onefile/examples/basic.html) | myst_parser だけの最小構成（[ソース](https://github.com/mtakemi/sphinx-onefile/tree/main/examples/basic)） |
-| [full.html](https://mtakemi.github.io/sphinx-onefile/examples/full.html) | rtd_theme / fontawesome / plantuml / autosectionlabel を組み合わせた構成（[ソース](https://github.com/mtakemi/sphinx-onefile/tree/main/examples/full)） |
+| [basic.html](https://mtakemi.github.io/sphinx-onefile/ja/examples/basic.html) | myst_parser だけの最小構成（[ソース](https://github.com/mtakemi/sphinx-onefile/tree/main/examples/basic-ja)） |
+| [full.html](https://mtakemi.github.io/sphinx-onefile/ja/examples/full.html) | rtd_theme / fontawesome / plantuml / autosectionlabel を組み合わせた構成（[ソース](https://github.com/mtakemi/sphinx-onefile/tree/main/examples/full-ja)） |
 
 ## インストール
 
@@ -64,14 +64,14 @@ sphinx-build -b onefile docs docs/_build/onefile
 
 ## 開発
 
-ドキュメントのソースは [`docs/`](https://github.com/mtakemi/sphinx-onefile/tree/main/docs)、サンプルは [`examples/`](https://github.com/mtakemi/sphinx-onefile/tree/main/examples)、テストは [`tests/`](https://github.com/mtakemi/sphinx-onefile/tree/main/tests) にあります。
+ドキュメントのソースは [`docs/ja/`](https://github.com/mtakemi/sphinx-onefile/tree/main/docs/ja)（英語版は [`docs/`](https://github.com/mtakemi/sphinx-onefile/tree/main/docs)）、サンプルは [`examples/`](https://github.com/mtakemi/sphinx-onefile/tree/main/examples)、テストは [`tests/`](https://github.com/mtakemi/sphinx-onefile/tree/main/tests) にあります。
 Docker で次のように実行できます（詳しくはドキュメントの「開発」）。
 
 ```powershell
 docker compose run --rm test
 ```
 ```powershell
-docker compose run --rm docs
+docker compose run --rm docs-ja
 ```
 
 `main` に push すると、GitHub Actions がテストを実行し、ドキュメントとサンプルを GitHub Pages に公開します。

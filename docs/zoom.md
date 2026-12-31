@@ -1,22 +1,22 @@
-# 図のクリック拡大
+# Click-to-zoom for diagrams
 
-図をクリックすると、画面いっぱいに拡大表示します。背景か右上の × をクリックすると閉じます。
-[トップページ](index.md) の「しくみ」の図で試せます。
+Click a diagram to enlarge it to fill the screen. Click the background or the × at the top right to close it.
+You can try it with the diagram in "How it works" on the [top page](index.md).
 
-- JS なしでも CSS だけで動きます（チェックボックスと `<label>` を使用）
-- JS が動く環境では、ホイール / ピンチで拡大縮小、ドラッグで移動、ダブルクリックで等倍と 2.5 倍の切り替え、Esc で閉じる、ができます
-- SVG の図は画面いっぱいに合わせます。PNG などはぼやけないよう、原寸を上限にします
-- `:scale:` や `:width:` を指定した画像に付く「原寸画像へのリンク」は、拡大表示に置き換えます（1 ファイルでは別ファイルを開けないため）
+- It works with CSS alone, without JS (using a checkbox and `<label>`)
+- Where JS runs, you can also zoom with the wheel or by pinching, drag to move, double-click to switch between 1x and 2.5x, and press Esc to close
+- SVG diagrams are fitted to the screen. PNG and other images are enlarged only up to their original size so that they do not blur
+- The link to the full-size image that is added to images with `:scale:` or `:width:` is replaced by the zoom view (a single file cannot open another file)
 
-## 対象を変える
+## Change what it applies to
 
-既定では PlantUML / Mermaid / Graphviz の図だけが対象です。`onefile_zoom_images` で変えられます。
+By default, only PlantUML / Mermaid / Graphviz diagrams can be enlarged. Change this with `onefile_zoom_images`.
 
 ```python
-onefile_zoom_images = "all"    # すべての画像
-onefile_zoom_images = "none"   # 使わない
+onefile_zoom_images = "all"    # Every image
+onefile_zoom_images = "none"   # Off
 ```
 
-## 表示される文字
+## Displayed text
 
-「クリックで拡大」「閉じる」や操作案内は、`conf.py` の `language` に合わせて切り替わります（[翻訳](i18n.md)）。
+"Click to enlarge", "Close", and the usage hint follow `language` in `conf.py` ([Translation](i18n.md)).

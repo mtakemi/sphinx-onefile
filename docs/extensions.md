@@ -1,27 +1,27 @@
-# 他の拡張との組み合わせ
+# Use with other extensions
 
-## 対応状況
+## Compatibility
 
-| 拡張 | 対応状況 |
+| Extension | Status |
 | --- | --- |
-| `myst_parser` | そのまま動きます |
-| `sphinx.ext.autosectionlabel` | そのまま動きます。文書をまたぐ参照も 1 ファイルの中で正しく飛びます（見出しに参照用のラベルを付ける拡張で、番号は振りません） |
-| toctree の `:numbered:` / `numfig` | 動きます。見出し番号、図・表・コードの番号、数式番号、`numref` が付きます |
-| `sphinxcontrib.plantuml` | 動きます。`plantuml_output_format = "svg_img"` がおすすめです。`:scale:` / `:width:` を使う場合は Pillow が必要です（sphinxcontrib-plantuml の仕様） |
-| `sphinx_fontawesome` | 動きます。使っているアイコンの CSS とフォント（woff2）を sphinx_rtd_theme から取り出して埋め込みます（sphinx_rtd_theme のインストールが必要） |
-| `sphinx_rtd_theme` | 通常の `html` ビルドではそのまま使えます。1 ファイル化には `onefile` テーマ（既定）をおすすめします |
+| `myst_parser` | Works as is |
+| `sphinx.ext.autosectionlabel` | Works as is. Cross-document references also go to the right place in the single file (this extension adds labels to headings for references; it does not number them) |
+| toctree `:numbered:` / `numfig` | Work. Section numbers, figure / table / code numbers, equation numbers, and `numref` are all shown |
+| `sphinxcontrib.plantuml` | Works. `plantuml_output_format = "svg_img"` is recommended. `:scale:` / `:width:` require Pillow (a requirement of sphinxcontrib-plantuml) |
+| `sphinx_fontawesome` | Works. The CSS and font (woff2) for the icons you use are taken from sphinx_rtd_theme and embedded (sphinx_rtd_theme must be installed) |
+| `sphinx_rtd_theme` | Works as is for the regular `html` build. For the single file, the `onefile` theme (default) is recommended |
 
-rst と md を混ぜて書いても、rst だけで書いても動きます。
+You can mix rst and md, or write only in rst.
 
-## Font Awesome のライセンス
+## Font Awesome license
 
-アイコンを使うと、出力した HTML に Font Awesome 4.7 のフォント（SIL OFL 1.1）と CSS（MIT License）が入ります。
-HTML の中に出典とライセンスの表示を残しているので、消さずに配布してください。
-フォントは sphinx_rtd_theme に付属のものを使い、sphinx-onefile のパッケージには含めていません。
+If you use icons, the output HTML contains the Font Awesome 4.7 font (SIL OFL 1.1) and CSS (MIT License).
+The attribution and license notice are kept in the HTML, so do not remove them when you distribute it.
+The font comes from sphinx_rtd_theme and is not included in the sphinx-onefile package.
 
-## Read the Docs テーマのまま 1 ファイルにする
+## Use the Read the Docs theme for the single file
 
-`onefile_theme = "sphinx_rtd_theme"` も使えます。JS なしでもレイアウトは崩れませんが、`onefile` テーマと比べて次の点が劣ります。
+`onefile_theme = "sphinx_rtd_theme"` also works. The layout does not break without JS, but it falls short of the `onefile` theme in these ways:
 
-- サイドバー目次が最上位の章だけになる（rtd テーマは「今のページ」以下だけを展開する作りのため）
-- スマホ用メニューの開閉が動かない（rtd テーマの JS が jQuery を前提にしているため）
+- The sidebar shows only the top-level chapters (the rtd theme expands only what is under the current page)
+- The menu for small screens does not open or close (the JS of the rtd theme depends on jQuery)

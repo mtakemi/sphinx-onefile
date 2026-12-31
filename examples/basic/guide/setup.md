@@ -1,13 +1,13 @@
-# セットアップ
+# Setup
 
-## 必要なソフトウェア
+## Required software
 
-- Docker 24 以降
+- Docker 24 or later
 - Git
 
-## インストール手順
+## Installation steps
 
-### リポジトリの取得
+### Get the repository
 
 ```bash
 git clone https://example.com/team/app.git
@@ -15,9 +15,9 @@ cd app
 ```
 
 (config-file)=
-### 設定ファイルの作成
+### Create the configuration file
 
-`config.yaml` を作成し、接続先を設定します。
+Create `config.yaml` and set the connection target.
 
 ```{code-block} yaml
 :caption: config.yaml
@@ -31,10 +31,10 @@ logging:
 ```
 
 :::{warning}
-本番環境の接続情報は `config.yaml` に直接書かず、環境変数で渡してください。
+Do not write production connection details directly in `config.yaml`. Pass them as environment variables.
 :::
 
-### 起動確認
+### Check that it is running
 
 ```python
 import requests
@@ -44,4 +44,4 @@ assert res.status_code == 200, res.text
 print("OK")
 ```
 
-設定例のファイルは {download}`ここからダウンロード <../_static/config.sample.yaml>` できます。
+You can {download}`download a sample configuration file here <../_static/config.sample.yaml>`.

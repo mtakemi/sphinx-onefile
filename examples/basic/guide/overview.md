@@ -1,29 +1,29 @@
-# 概要
+# Overview
 
-## システム構成
+## System architecture
 
-システムは次の 3 つの要素で構成されます。
+The system consists of the following three components.
 
-![構成図](../_static/architecture.svg)
+![Architecture diagram](../_static/architecture.svg)
 
-| コンポーネント | 役割 | 担当 |
+| Component | Role | Owner |
 | --- | --- | --- |
-| Web フロント | 利用者向け画面 | フロントチーム |
-| API サーバー | 業務ロジック | バックエンドチーム |
-| データベース | データ永続化 | インフラチーム |
+| Web front end | Screens for users | Front-end team |
+| API server | Business logic | Back-end team |
+| Database | Data persistence | Infrastructure team |
 
-## 用語
+## Terms
 
-用語集
-: 本書で使う用語の定義は [付録](../appendix.md) を参照してください。
+Glossary
+: For definitions of the terms used in this manual, see the [appendix](../appendix.md).
 
 SLA[^1]
-: サービスレベル合意。稼働率 99.9% を目標とします。
+: Service level agreement. The target availability is 99.9%.
 
-## 前提条件
+## Prerequisites
 
-- [x] 社内ネットワークに接続できること
-- [x] 管理者アカウントを持っていること
-- [ ] VPN クライアントの設定（リモート作業時のみ）
+- [x] You can connect to the internal network
+- [x] You have an administrator account
+- [ ] The VPN client is set up (only for remote work)
 
-[^1]: 稼働率は月次で集計します。
+[^1]: Availability is calculated monthly.

@@ -1,41 +1,41 @@
-# 運用
+# Operations
 
-## 日次作業
+## Daily tasks
 
-1. 監視ダッシュボードでエラー率を確認する
-2. バックアップジョブの成否を確認する
-3. 問題があれば [セットアップ](setup.md) の手順で再起動する（設定は {ref}`config-file` を参照）[^1]
+1. Check the error rate on the monitoring dashboard
+2. Check whether the backup jobs succeeded
+3. If there is a problem, restart by following the steps in [Setup](setup.md) (for the settings, see {ref}`config-file`)[^1]
 
-[^1]: 再起動の判断は当番の裁量で行います。
+[^1]: The person on duty decides whether to restart.
 
 :::{tip}
-エラー率が 1% を超えた場合はオンコール担当へエスカレーションします。
+If the error rate exceeds 1%, escalate to the person on call.
 :::
 
-## 障害対応
+## Incident response
 
-### 一次切り分け
+### Initial triage
 
-| 症状 | 確認箇所 | 対応 |
+| Symptom | Where to check | Action |
 | --- | --- | --- |
-| 画面が表示されない | Web フロントのログ | 再デプロイ |
-| API がタイムアウト | API サーバーの CPU 使用率 | スケールアウト |
-| データ不整合 | DB のレプリケーション遅延 | DBA に連絡 |
+| The screen does not appear | Web front end logs | Redeploy |
+| The API times out | CPU usage of the API server | Scale out |
+| Data is inconsistent | Database replication lag | Contact the DBA |
 
-### エスカレーション
+### Escalation
 
 :::{danger}
-データ削除を伴う復旧作業は、必ず 2 名体制で実施してください。
+Recovery work that involves deleting data must always be done by two people.
 :::
 
-## 定期メンテナンス
+## Regular maintenance
 
-### 月次
+### Monthly
 
-- OS パッチ適用
-- 証明書の有効期限確認
+- Apply OS patches
+- Check certificate expiration dates
 
-### 年次
+### Yearly
 
-- 災害復旧訓練
-- アクセス権の棚卸し
+- Disaster recovery drill
+- Review of access rights

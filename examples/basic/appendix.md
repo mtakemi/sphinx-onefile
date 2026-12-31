@@ -1,16 +1,16 @@
-# 付録
+# Appendix
 
-## 用語集
+## Glossary
 
-| 用語 | 説明 |
+| Term | Description |
 | --- | --- |
-| RPO | 目標復旧時点。どの時点までのデータを復旧するか |
-| RTO | 目標復旧時間。どれだけの時間で復旧するか |
-| オンコール | 時間外の障害対応当番 |
+| RPO | Recovery point objective: the point in time to which data is restored |
+| RTO | Recovery time objective: how long recovery may take |
+| On-call | Duty to respond to incidents outside working hours |
 
-## 改訂履歴
+## Revision history
 
-| 版 | 日付 | 内容 |
+| Version | Date | Changes |
 | --- | --- | --- |
-| 1.0 | 2026-12-01 | 初版 |
-| 1.1 | 2026-12-11 | 運用章を追加 |
+| 1.0 | 2026-12-01 | First edition |
+| 1.1 | 2026-12-11 | Added the operations chapter |

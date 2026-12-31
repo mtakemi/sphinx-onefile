@@ -9,6 +9,14 @@ services:
     volumes:
       - ./examples/basic:/docs
 
+  basic-ja:  # 日本語版
+    build:
+      context: .
+      target: base
+    image: sphinx-onefile
+    volumes:
+      - ./examples/basic-ja:/docs
+
   # rtd_theme / fontawesome / plantuml / autosectionlabel 入り（examples/full をビルド）
   full:
     build:
@@ -18,6 +26,14 @@ services:
     volumes:
       - ./examples/full:/docs
 
+  full-ja:  # 日本語版
+    build:
+      context: .
+      target: full
+    image: sphinx-onefile:full
+    volumes:
+      - ./examples/full-ja:/docs
+
   # このツール自身のドキュメント (docs/)。docker compose run --rm docs
   docs:
     build:
@@ -26,6 +42,14 @@ services:
     image: sphinx-onefile:full
     volumes:
       - ./docs:/docs
+
+  docs-ja:  # 日本語版
+    build:
+      context: .
+      target: full
+    image: sphinx-onefile:full
+    volumes:
+      - ./docs/ja:/docs
 
   # 自動テスト (tests/)。docker compose run --rm test
   test:

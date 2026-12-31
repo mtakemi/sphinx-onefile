@@ -1,11 +1,11 @@
-# 制約
+# Limitations
 
-- Mermaid や MathJax など、**ブラウザの JS で描画する拡張** は、JS が動かない環境では表示されません。
-  図は SVG / PNG の画像として出力する設定にしてください（例: sphinxcontrib-mermaid の `mermaid_output_format = "svg"`）。
-  数式は `sphinx.ext.imgmath` で画像にできます。
-- 全文検索のページ（`search.html`）は作りません。ブラウザのページ内検索（Ctrl+F）を使ってください。
-- 外部 URL の画像は、既定では埋め込みません。`onefile_embed_remote_images = True` で埋め込めます（[外部 URL の画像を埋め込む](config.md#外部-url-の画像を埋め込む)）。
-- HTML の `<img>` タグで直接書いた画像は、ファイルがソースのフォルダーの中にあれば埋め込みます。パスは、書いた文書からの相対パスにしてください。見つからないときは警告を出します。
-- 画像は base64 で埋め込むため、ファイルサイズは元の画像の約 1.33 倍になります。
-- `conf.py` は Python のコードとして実行されます（Sphinx の仕様）。他人が書いたドキュメントをビルドするときは、Docker の中など隔離した環境で行ってください。
-- 見出しが日本語の場合、ページ内リンクのアンカーは `#id2` のような番号になります（Sphinx の仕様）。
+- **Extensions that draw with JS in the browser**, such as Mermaid and MathJax, are not displayed where JS does not run.
+  Configure them to output diagrams as SVG / PNG images (for example, `mermaid_output_format = "svg"` in sphinxcontrib-mermaid).
+  Equations can be turned into images with `sphinx.ext.imgmath`.
+- The full-text search page (`search.html`) is not created. Use the browser's find in page (Ctrl+F).
+- Images at external URLs are not embedded by default. `onefile_embed_remote_images = True` embeds them ([Embed images at external URLs](config.md#embed-images-at-external-urls)).
+- Images written directly with an HTML `<img>` tag are embedded if the file is inside the source folder. Write the path relative to the document. A warning is shown if the file is not found.
+- Images are embedded as base64, so they take about 1.33 times their original size.
+- `conf.py` is executed as Python code (this is how Sphinx works). Build documentation written by someone else in an isolated environment, such as Docker.
+- For headings in Japanese, the anchors of in-page links are numbers such as `#id2` (this is how Sphinx works).

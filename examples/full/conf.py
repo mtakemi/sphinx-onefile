@@ -1,7 +1,7 @@
-# よく使う構成 (rtd_theme / fontawesome / myst / plantuml / autosectionlabel) の検証用
-project = "RTD構成サンプル"
+# Checks a commonly used combination (rtd_theme / fontawesome / myst / plantuml / autosectionlabel)
+project = "RTD Setup Example"
 copyright = "2026, Example Team"
-language = "ja"
+language = "en"
 
 extensions = [
     "myst_parser",
@@ -22,7 +22,7 @@ autosectionlabel_prefix_document = True
 plantuml = "plantuml"
 plantuml_output_format = "svg_img"
 
-html_theme = "sphinx_rtd_theme"   # 通常の -b html ではこちら
+html_theme = "sphinx_rtd_theme"   # Used by the regular -b html build
 html_last_updated_fmt = "%Y-%m-%d"
 
 onefile_filename = "full.html"

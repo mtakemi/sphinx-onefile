@@ -1,15 +1,15 @@
-# 運用
+# Operations
 
-## 概要
+## Overview
 
-同じ見出し名「概要」が設計章にもあるが、autosectionlabel_prefix_document で区別される。
+The design chapter has the same heading, "Overview", but autosectionlabel_prefix_document tells them apart.
 
-## 参照
+## References
 
-- 設計章のシーケンス: {ref}`design:シーケンス`
-- 設計章の概要: {ref}`design:概要`
-- この章の概要: {ref}`ops:概要`
+- Sequence in the design chapter: {ref}`design:Sequence`
+- Overview in the design chapter: {ref}`design:Overview`
+- Overview in this chapter: {ref}`ops:Overview`
 
 :::{note}
-autosectionlabel のラベルは文書をまたいでも 1 ファイル内で正しく飛べること。
+The autosectionlabel labels should go to the right place in the single file, even across documents.
 :::
