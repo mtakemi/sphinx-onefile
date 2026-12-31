@@ -1,4 +1,4 @@
-"""bundle_html の単体テスト (属性値のエスケープ)。"""
+"""bundle_html の単体テスト (属性値のエスケープ、コメントの中の参照など)。"""
 
 import sys
 
@@ -49,3 +49,15 @@ def test_favicon_is_embedded_and_preload_is_removed(tmp_path):
 
     assert html == '<link rel="icon" href="data:image/svg+xml;base64,PHN2Zy8+">'
     assert not report.unresolved and not report.removed_scripts
+
+
+def test_references_in_comments_are_not_reported(tmp_path):
+    src = (
+        '<!-- <video src="_static/hidden.mp4"></video>\n<a href="_downloads/hidden.txt">x</a> -->'
+        '<video src="_static/missing.mp4"></video>'
+    )
+
+    html, report = bundle_html(src, outdir=tmp_path)
+
+    assert html == src
+    assert report.unresolved == ["_static/missing.mp4"]  # コメントの外の参照は、これまでどおり知らせる

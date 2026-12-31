@@ -36,7 +36,10 @@ _A_TAG = re.compile(r"<!--.*?-->|<a\b[^>]*>", re.I | re.S)
 _CSS_IMPORT = re.compile(r"@import\s+(?:url\(\s*)?([\"'])([^\"']+)\1\s*\)?\s*([^;]*);")
 _CSS_URL = re.compile(r"url\(\s*([\"']?)([^\"')]+)\1\s*\)")
 _SCHEME = re.compile(r"[a-z][a-z0-9+.-]*:", re.I)
-_LEFTOVER = re.compile(r"\b(?:src|href|data)\s*=\s*[\"']((?:_static|_images|_downloads|_sources)/[^\"']*)", re.I)
+# Comments are matched first (with an empty group) so that references in them are not reported
+_LEFTOVER = re.compile(
+    r"<!--.*?-->|\b(?:src|href|data)\s*=\s*[\"']((?:_static|_images|_downloads|_sources)/[^\"']*)", re.I | re.S
+)
 
 
 def _attr(tag: str, name: str) -> str | None:
@@ -314,5 +317,6 @@ def bundle_html(
         idx = html.lower().rfind("</body>")
         html = html[:idx] + script + html[idx:] if idx >= 0 else html + script
 
-    report.unresolved = sorted((left.local | {_html.unescape(u) for u in _LEFTOVER.findall(html)}) - reported)
+    remaining = {_html.unescape(u) for u in _LEFTOVER.findall(html) if u}
+    report.unresolved = sorted((left.local | remaining) - reported)
     return html, report
